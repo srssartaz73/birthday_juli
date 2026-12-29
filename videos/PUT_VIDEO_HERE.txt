@@ -1,0 +1,6 @@
+Chat se download kiya hua final MP4 video is folder mein rakhein
+aur uska naam exact ye rakh dein:
+birthday_video.mp4
+
+Website automatically videos/birthday_video.mp4 ko load karke play karegi.
+Agar video nahi daalenge, to animated 3-poster reel automatically chalega.
