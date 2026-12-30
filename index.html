@@ -722,7 +722,7 @@
         playMainTone();
       }
     }, { passive: true });
-    customVideoPlayer.addEventListener('play', stopMainTone);
+    document.addEventListener('play', (e) => { if (e.target && e.target.id === 'custom-video-player') stopMainTone(); }, true);
 
     function openBirthdayScreen() {
       unlocked = true;
