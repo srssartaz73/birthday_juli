@@ -527,6 +527,7 @@
   </div>
 
   <audio id="bg-song" src="music/birthday_song.mp3" preload="auto"></audio>
+  <audio id="bday-tone-audio" src="music/happy_bithday.mp3" loop preload="auto"></audio>
 
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-rose-950/90 text-white text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg"></div>
 
@@ -705,6 +706,24 @@
       }
     });
 
+
+    // Auto-play Happy Birthday tone on main screen unlock (pauses on MP4 video or 7033 vault)
+    const bdayTone = document.getElementById('bday-tone-audio');
+    function playMainTone() {
+      if (!bdayTone || !unlocked || !secretPage.classList.contains('hidden')) return;
+      bdayTone.volume = 0.8;
+      bdayTone.play().catch(() => {});
+    }
+    function stopMainTone() {
+      if (bdayTone) bdayTone.pause();
+    }
+    document.addEventListener('pointerdown', () => {
+      if (unlocked && bdayTone && bdayTone.paused && secretPage.classList.contains('hidden') && customVideoPlayer.paused) {
+        playMainTone();
+      }
+    }, { passive: true });
+    customVideoPlayer.addEventListener('play', stopMainTone);
+
     function openBirthdayScreen() {
       unlocked = true;
       document.getElementById('lock-screen').classList.add('hidden');
@@ -712,6 +731,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       fireConfetti();
       startReel();
+      playMainTone();
     }
 
     function updateCountdown() {
@@ -960,6 +980,7 @@
     }
 
     function openSecretPage() {
+      stopMainTone();
       customVideoPlayer.pause();
       secretPage.classList.remove('hidden');
       secretPage.scrollTop = 0;
