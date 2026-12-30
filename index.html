@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy Birthday Juli — 31 December Surprise</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --rose: #b85d79;
@@ -19,31 +19,40 @@
       --ink: #3a2630;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', 'Noto Serif Devanagari', sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 12% 14%, rgba(252, 214, 224, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 12% 14%, rgba(252, 214, 224, 0.75) 0%, transparent 42%),
         radial-gradient(circle at 88% 18%, rgba(196, 236, 238, 0.65) 0%, transparent 40%),
-        radial-gradient(circle at 82% 84%, rgba(253, 235, 198, 0.72) 0%, transparent 44%),
-        radial-gradient(circle at 16% 86%, rgba(235, 216, 245, 0.58) 0%, transparent 42%),
+        radial-gradient(circle at 82% 84%, rgba(253, 235, 198, 0.74) 0%, transparent 44%),
+        radial-gradient(circle at 16% 86%, rgba(235, 216, 245, 0.6) 0%, transparent 42%),
         var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
     .font-script { font-family: 'Great Vibes', cursive; }
-    .font-serif-title { font-family: 'Playfair Display', serif; }
+    .font-serif-title { font-family: 'Playfair Display', 'Noto Serif Devanagari', serif; }
+    .font-hindi { font-family: 'Noto Serif Devanagari', 'Inter', serif; }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(201, 157, 85, 0.25);
-      box-shadow: 0 20px 45px -18px rgba(141, 59, 86, 0.22);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(201, 157, 85, 0.28);
+      box-shadow: 0 22px 48px -20px rgba(141, 59, 86, 0.24);
+    }
+
+    .secret-bg {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 182, 208, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(246, 201, 122, 0.32) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(168, 92, 134, 0.42) 0%, transparent 50%),
+        linear-gradient(160deg, #2d1424 0%, #481d34 48%, #281429 100%);
     }
 
     .shimmer-text {
@@ -55,19 +64,21 @@
       animation: shimmer 4.8s linear infinite;
     }
 
-    @keyframes shimmer {
-      to { background-position: 220% center; }
+    .gold-shimmer {
+      background: linear-gradient(120deg, #ffe2a8 10%, #ffffff 48%, #f8b4cb 82%, #ffe2a8 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4.5s linear infinite;
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(4deg); }
-    }
+    @keyframes shimmer { to { background-position: 220% center; } }
 
     @keyframes petalFall {
       0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.8; }
-      85% { opacity: 0.75; }
+      15% { opacity: 0.78; }
+      85% { opacity: 0.72; }
       100% { transform: translateY(108vh) translateX(48px) rotate(320deg); opacity: 0; }
     }
 
@@ -84,57 +95,120 @@
       50% { transform: scaleX(0.35); }
     }
 
-    @keyframes heartRise {
-      0% { transform: translateY(0) scale(0.7); opacity: 1; }
-      100% { transform: translateY(-140px) scale(1.4); opacity: 0; }
-    }
-
     @keyframes kenBurns {
       0% { transform: scale(1); }
       100% { transform: scale(1.08); }
     }
 
-    .reel-slide {
-      position: absolute;
-      inset: 0;
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .shake { animation: shake 0.42s ease; }
+
+    @keyframes flyButterfly {
+      0% { transform: translate(-50%, -50%) scale(0.35) rotate(-10deg); opacity: 1; }
+      30% { transform: translate(calc(-50% + var(--dx) * 0.35), calc(-50% + var(--dy) * 0.4 - 22px)) scale(1.15) rotate(16deg); opacity: 1; }
+      65% { transform: translate(calc(-50% + var(--dx) * 0.78), calc(-50% + var(--dy) * 0.8 - 55px)) scale(1.05) rotate(-14deg); opacity: 0.95; }
+      100% { transform: translate(calc(-50% + var(--dx) * 1.15), calc(-50% + var(--dy) * 1.1 - 110px)) scale(0.85) rotate(12deg); opacity: 0; }
+    }
+    @keyframes flowerBloomSpin {
+      0% { transform: translate(-50%, -50%) scale(0.2) rotate(0deg); opacity: 1; }
+      50% { transform: translate(calc(-50% + var(--dx) * 0.7), calc(-50% + var(--dy) * 0.6)) scale(1.38) rotate(180deg); opacity: 0.98; }
+      100% { transform: translate(calc(-50% + var(--dx) * 1.1), calc(-50% + var(--dy) * 0.85 + 32px)) scale(0.95) rotate(360deg); opacity: 0; }
+    }
+    @keyframes birthdayFloat {
+      0% { transform: translate(-50%, -50%) scale(0.35) rotate(0deg); opacity: 1; }
+      40% { transform: translate(calc(-50% + var(--dx) * 0.55), calc(-50% + var(--dy) * 0.45 - 35px)) scale(1.22) rotate(var(--rot)); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx) * 0.95), calc(-50% + var(--dy) * 0.75 - 125px)) scale(1.0) rotate(calc(var(--rot) * -1)); opacity: 0; }
+    }
+    .tap-butterfly {
+      position: fixed; pointer-events: none; z-index: 9999; will-change: transform, opacity;
+      animation: flyButterfly var(--dur, 1.8s) cubic-bezier(.2,.75,.35,1) forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 200, 220, 0.65));
+    }
+    .tap-flower {
+      position: fixed; pointer-events: none; z-index: 9999; will-change: transform, opacity;
+      animation: flowerBloomSpin var(--dur, 1.7s) cubic-bezier(.16,.84,.44,1) forwards;
+      filter: drop-shadow(0 0 6px rgba(255, 220, 180, 0.5));
+    }
+    .tap-bday {
+      position: fixed; pointer-events: none; z-index: 9999; will-change: transform, opacity;
+      animation: birthdayFloat var(--dur, 1.9s) cubic-bezier(.22,.61,.36,1) forwards;
+    }
+
+    @keyframes wordBloom {
+      0% { opacity: 0; transform: translateY(14px) scale(0.92); filter: blur(5px); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.03); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes cardGlowIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .script-line {
+      padding: 10px 14px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      animation: cardGlowIn 0.55s cubic-bezier(.22,.61,.36,1) both;
+      transition: opacity 0.5s ease, transform 0.5s ease, background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+    .script-line .w {
+      display: inline-block;
+      margin: 0 2px;
       opacity: 0;
-      transition: opacity 1.1s ease-in-out;
-      pointer-events: none;
+      animation: wordBloom 0.55s cubic-bezier(.2,.8,.2,1) forwards;
     }
-
-    .reel-slide.active {
+    .script-line.past {
+      opacity: 0.58;
+      transform: scale(0.97);
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .script-line.current {
       opacity: 1;
-      pointer-events: auto;
+      transform: scale(1.03);
+      color: #fff9fc;
+      background: linear-gradient(135deg, rgba(255, 182, 208, 0.16), rgba(246, 201, 122, 0.12));
+      border-color: rgba(255, 214, 153, 0.38);
+      box-shadow: 0 0 26px rgba(255, 175, 205, 0.25);
+      text-shadow: 0 0 18px rgba(255, 208, 224, 0.65);
     }
 
-    .reel-slide.active img {
-      animation: kenBurns 6s ease-out forwards;
+    @keyframes barPulse {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
     }
+    .eq-bar {
+      width: 3px;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #f497b6, #fde1a8);
+      transform-origin: bottom;
+    }
+    .eq-playing .eq-bar { animation: barPulse 0.85s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.45s; }
 
-    .petal {
-      position: fixed;
-      top: -12vh;
-      pointer-events: none;
-      z-index: 1;
-      animation: petalFall linear infinite;
-    }
+    .reel-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease-in-out; pointer-events: none; }
+    .reel-slide.active { opacity: 1; pointer-events: auto; }
+    .reel-slide.active img { animation: kenBurns 6s ease-out forwards; }
 
-    .floating-butterfly {
-      position: fixed;
-      pointer-events: none;
-      z-index: 2;
-      animation: butterflyGlide 18s ease-in-out infinite;
-    }
-
-    .butterfly-wing {
-      transform-origin: center;
-      animation: wingFlap 0.34s ease-in-out infinite;
-    }
+    .petal { position: fixed; top: -12vh; pointer-events: none; z-index: 1; animation: petalFall linear infinite; }
+    .floating-butterfly { position: fixed; pointer-events: none; z-index: 2; animation: butterflyGlide 18s ease-in-out infinite; }
+    .butterfly-wing { transform-origin: center; animation: wingFlap 0.34s ease-in-out infinite; }
 
     .countdown-box {
-      background: linear-gradient(160deg, rgba(255,255,255,0.92), rgba(253,240,244,0.85));
-      border: 1px solid rgba(201, 157, 85, 0.32);
-      box-shadow: 0 10px 24px -10px rgba(141, 59, 86, 0.2);
+      background: linear-gradient(160deg, rgba(255,255,255,0.94), rgba(253,240,244,0.88));
+      border: 1px solid rgba(201, 157, 85, 0.34);
+      box-shadow: 0 10px 24px -10px rgba(141, 59, 86, 0.22);
     }
 
     .btn-primary {
@@ -143,61 +217,42 @@
       box-shadow: 0 12px 28px -10px rgba(156, 63, 94, 0.55);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow: 0 16px 32px -10px rgba(156, 63, 94, 0.65);
-    }
-
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
     .btn-primary:active { transform: translateY(0); }
 
     .btn-soft {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--rose-deep);
       border: 1px solid rgba(184, 93, 121, 0.3);
       transition: background 0.2s ease, transform 0.2s ease;
     }
+    .btn-soft:hover { background: #fff; transform: translateY(-1px); }
 
-    .btn-soft:hover {
-      background: #fff;
-      transform: translateY(-1px);
+    .pin-dot {
+      width: 14px; height: 14px; border-radius: 9999px;
+      border: 2px solid #c2617e;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .pin-dot.filled {
+      background: #b84b6e;
+      transform: scale(1.18);
+      box-shadow: 0 0 10px rgba(184, 75, 110, 0.45);
     }
 
-    .poster-card {
-      transition: transform 0.35s cubic-bezier(.22,.61,.36,1), box-shadow 0.35s ease;
+    .num-key {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(201, 157, 85, 0.32);
+      color: #5b2438;
+      font-weight: 600;
+      box-shadow: 0 6px 14px -8px rgba(141, 59, 86, 0.25);
+      transition: transform 0.12s ease, background 0.12s ease;
     }
+    .num-key:active { transform: scale(0.92); background: #fce4ec; }
 
-    .poster-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 24px 48px -16px rgba(141, 59, 86, 0.32);
-    }
+    .poster-card { transition: transform 0.35s cubic-bezier(.22,.61,.36,1), box-shadow 0.35s ease; }
+    .poster-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(141, 59, 86, 0.32); }
 
-    .sparkle-dot {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, #fff 0%, #f5d388 60%, transparent 100%);
-      animation: twinkle 2.4s ease-in-out infinite;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(0.7); }
-      50% { opacity: 1; transform: scale(1.25); }
-    }
-
-    .heart-burst {
-      position: fixed;
-      pointer-events: none;
-      z-index: 60;
-      animation: heartRise 1.6s ease-out forwards;
-    }
-
-    .fade-in-up {
-      animation: fadeInUp 0.75s cubic-bezier(.22,.61,.36,1) both;
-    }
-
+    .fade-in-up { animation: fadeInUp 0.75s cubic-bezier(.22,.61,.36,1) both; }
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -209,7 +264,7 @@
   <!-- Ambient floating petals & butterflies -->
   <div id="ambient-layer" aria-hidden="true"></div>
 
-  <!-- SCREEN 1: COUNTDOWN LOCK SCREEN -->
+  <!-- SCREEN 1: STRICT MIDNIGHT COUNTDOWN LOCK SCREEN -->
   <section id="lock-screen" class="relative z-10 min-h-screen flex items-center justify-center px-4 py-10">
     <div class="glass-card w-full max-w-lg rounded-3xl p-7 sm:p-10 text-center fade-in-up">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 text-xs font-medium tracking-wider uppercase text-rose-700 mb-5">
@@ -222,7 +277,6 @@
         Ek chhota sa pyara surprise aapke janamdin ke liye. Jaise hi raat ke <span class="font-semibold text-rose-800">12:00 AM</span> bajenge, ye page apne aap khul jaayega.
       </p>
 
-      <!-- Live Countdown Timer -->
       <div class="grid grid-cols-4 gap-2.5 sm:gap-3 mb-7" role="timer" aria-live="polite">
         <div class="countdown-box rounded-2xl py-3.5 px-2">
           <div id="cd-days" class="font-serif-title text-2xl sm:text-3xl font-semibold text-rose-900 tabular-nums">00</div>
@@ -242,15 +296,19 @@
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <button id="unlock-btn" class="btn-primary px-6 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer">
+      <div class="flex flex-col items-center gap-2.5">
+        <div id="locked-pill" class="select-none inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rose-100/90 border border-rose-300/70 text-xs sm:text-sm font-medium text-rose-800">
+          <span>🔒</span>
+          <span>Locked until 31 Dec, 12:00 AM</span>
+        </div>
+        <button id="unlock-btn" class="hidden btn-primary px-6 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer">
           <span>🎁</span>
           <span>Open Surprise Preview</span>
         </button>
       </div>
 
       <p class="text-[11px] text-rose-800/55 mt-5">
-        Target Time: 31 December 2026, 12:00 AM IST • Save this link &amp; open at midnight
+        Kahi bhi tap karein aur dekhein 🦋🌸
       </p>
     </div>
   </section>
@@ -260,16 +318,12 @@
 
     <!-- Top Action Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
-      <button id="back-lock-btn" class="btn-soft px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer">
+      <button id="back-lock-btn" class="hidden btn-soft px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer">
         <span>←</span>
         <span>Countdown View</span>
       </button>
 
-      <div class="flex items-center gap-2">
-        <button id="music-toggle-btn" class="btn-soft px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer">
-          <span id="music-icon">🎵</span>
-          <span id="music-label">Play Music</span>
-        </button>
+      <div class="flex items-center gap-2 ml-auto">
         <button id="confetti-btn" class="btn-primary px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer">
           <span>🎉</span>
           <span>Celebrate</span>
@@ -279,11 +333,6 @@
 
     <!-- HERO SECTION -->
     <header class="glass-card rounded-3xl px-6 py-9 sm:py-12 text-center mb-8 relative overflow-hidden fade-in-up">
-      <div class="sparkle-dot" style="top:18%; left:14%;"></div>
-      <div class="sparkle-dot" style="top:24%; right:16%; animation-delay:0.8s;"></div>
-      <div class="sparkle-dot" style="bottom:20%; left:22%; animation-delay:1.4s;"></div>
-      <div class="sparkle-dot" style="bottom:22%; right:20%; animation-delay:0.4s;"></div>
-
       <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-50/90 border border-amber-200/80 text-[11px] font-medium uppercase tracking-widest text-amber-800 mb-3">
         31 December • Special Day
       </span>
@@ -299,21 +348,13 @@
     <section class="glass-card rounded-3xl p-5 sm:p-7 mb-8 fade-in-up">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
-          <h2 class="font-serif-title text-xl sm:text-2xl font-semibold text-rose-950">Birthday Wish Reel &amp; Video</h2>
-          <p class="text-xs sm:text-sm text-rose-900/70 mt-0.5">Auto-playing floral montage — aap apni downloaded MP4 video bhi yahin load kar sakte hain.</p>
+          <h2 class="font-serif-title text-xl sm:text-2xl font-semibold text-rose-950">Birthday Wish Video</h2>
+          <p class="text-xs sm:text-sm text-rose-900/70 mt-0.5">Aapke liye ek khaas birthday video ✨</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="reel-play-btn" class="btn-soft px-3.5 py-2 rounded-full text-xs font-medium cursor-pointer">Pause Reel</button>
-          <label class="btn-primary px-3.5 py-2 rounded-full text-xs font-medium cursor-pointer inline-flex items-center gap-1.5">
-            <span>🎬</span>
-            <span>Add MP4 Video</span>
-            <input id="video-upload-input" type="file" accept="video/mp4,video/*" class="hidden" />
-          </label>
-        </div>
+        <button id="reel-play-btn" class="btn-soft px-3.5 py-2 rounded-full text-xs font-medium cursor-pointer self-start sm:self-auto">Pause Reel</button>
       </div>
 
       <div class="max-w-sm mx-auto">
-        <!-- Animated Slideshow Stage (Default) -->
         <div id="reel-stage" class="relative w-full aspect-[9/16] rounded-2xl overflow-hidden shadow-xl border border-rose-200/70 bg-rose-50">
           <div class="reel-slide active" data-slide="0">
             <img src="images/poster1.png" alt="Juli in lavender floral saree" class="w-full h-full object-cover" />
@@ -324,11 +365,6 @@
           <div class="reel-slide" data-slide="2">
             <img src="images/poster3.png" alt="Juli in yellow floral embroidered suit" class="w-full h-full object-cover" />
           </div>
-
-          <!-- Shimmering bottom glow overlay -->
-          <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-rose-950/35 via-rose-900/10 to-transparent pointer-events-none"></div>
-
-          <!-- Slide indicator dots -->
           <div class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-2 z-10">
             <button class="reel-dot w-2.5 h-2.5 rounded-full bg-white shadow cursor-pointer transition-all" data-index="0" aria-label="Slide 1"></button>
             <button class="reel-dot w-2.5 h-2.5 rounded-full bg-white/50 shadow cursor-pointer transition-all" data-index="1" aria-label="Slide 2"></button>
@@ -336,11 +372,10 @@
           </div>
         </div>
 
-        <!-- Custom MP4 Player (shown once user selects MP4) -->
         <div id="custom-video-wrap" class="hidden relative w-full rounded-2xl overflow-hidden shadow-xl border border-rose-200/70 bg-black">
           <video id="custom-video-player" controls playsinline class="w-full aspect-[9/16] object-cover"></video>
           <div class="p-3 bg-white flex items-center justify-between">
-            <span id="custom-video-name" class="text-xs text-rose-900 truncate max-w-[65%]">Selected Video</span>
+            <span class="text-xs text-rose-900 font-medium">Juli Birthday Video ✨</span>
             <button id="switch-back-reel" class="text-xs font-medium text-rose-700 hover:underline cursor-pointer">Show Poster Reel</button>
           </div>
         </div>
@@ -361,14 +396,12 @@
           </div>
           <p class="text-center text-xs font-medium text-rose-900/85 mt-2.5 mb-1">Lavender Floral Grace</p>
         </article>
-
         <article class="poster-card glass-card rounded-2xl p-2.5 cursor-pointer" data-gallery-idx="1">
           <div class="aspect-[9/16] rounded-xl overflow-hidden bg-amber-50">
             <img src="images/poster2.png" alt="Yellow and Black Floral Saree Birthday Poster" class="w-full h-full object-cover" />
           </div>
           <p class="text-center text-xs font-medium text-rose-900/85 mt-2.5 mb-1">Golden Zari Elegance</p>
         </article>
-
         <article class="poster-card glass-card rounded-2xl p-2.5 cursor-pointer" data-gallery-idx="2">
           <div class="aspect-[9/16] rounded-xl overflow-hidden bg-teal-50">
             <img src="images/poster3.png" alt="Yellow Embroidered Suit Birthday Poster" class="w-full h-full object-cover" />
@@ -378,20 +411,38 @@
       </div>
     </section>
 
-    <!-- HEARTFELT MESSAGE CARD -->
-    <section class="glass-card rounded-3xl p-7 sm:p-10 text-center max-w-2xl mx-auto mb-8 relative fade-in-up">
-      <div class="text-3xl mb-3">💌</div>
-      <h2 class="font-script text-4xl sm:text-5xl text-rose-800 mb-4">Dil Ki Ek Chhoti Si Baat</h2>
-      <p class="font-serif-title text-base sm:text-lg text-rose-950/90 leading-relaxed mb-6">
-        “Humse kabhi kuchh mat chhupana, hum hamesha aapko samajhne aur har haal mein aapka saath dene ki koshish karenge. Hamesha aise hi muskurati rehna — janamdin ki dher saari shubhkamnayein, <span class="text-rose-700 font-semibold">Juli</span>.”
+    <!-- SECRET PASSCODE LOCKED VOICE & LETTER VAULT -->
+    <section id="secret-vault-card" class="glass-card rounded-3xl p-7 sm:p-10 text-center max-w-md mx-auto mb-8 fade-in-up">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-rose-100 to-amber-100 border border-rose-200 flex items-center justify-center text-3xl shadow-inner mb-4">
+        🔐
+      </div>
+      <h2 class="font-script text-4xl sm:text-5xl text-rose-800 leading-tight mb-1.5">Dil Ki Khaas Baat</h2>
+      <p class="text-xs sm:text-sm text-rose-900/75 mb-5 leading-relaxed">
+        Ye ek <span class="font-semibold text-rose-800">secret voice message</span> sirf aapke liye hai. Ise kholne ke liye 4-digit passcode daalein.
       </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <button id="send-heart-btn" class="btn-primary px-6 py-2.5 rounded-full text-sm font-medium inline-flex items-center gap-2 cursor-pointer">
-          <span>❤️</span>
-          <span>Send Love</span>
-          <span id="heart-count" class="bg-white/25 px-2 py-0.5 rounded-full text-xs">1</span>
-        </button>
+      <div id="pin-display" class="flex items-center justify-center gap-4 mb-3">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <p id="pin-error" class="text-xs font-medium text-rose-600 min-h-[18px] mb-3"></p>
+
+      <!-- Keypad -->
+      <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto select-none">
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="1">1</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="2">2</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="3">3</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="4">4</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="5">5</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="6">6</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="7">7</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="8">8</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="9">9</button>
+        <button class="num-key rounded-2xl py-3 text-xs font-medium cursor-pointer" data-action="clear">Clear</button>
+        <button class="num-key rounded-2xl py-3 text-lg cursor-pointer" data-key="0">0</button>
+        <button class="num-key rounded-2xl py-3 text-base cursor-pointer" data-action="back">⌫</button>
       </div>
     </section>
 
@@ -399,6 +450,70 @@
       Made with love for Juli • 31 December 2026
     </footer>
   </main>
+
+  <!-- SCREEN 3: FULLSCREEN SECRET VOICE + SYNCED SUSPENSE SCRIPT PAGE -->
+  <section id="secret-page" class="hidden fixed inset-0 z-50 secret-bg text-rose-50 overflow-y-auto">
+    <div class="min-h-screen max-w-2xl mx-auto px-5 py-7 flex flex-col">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <button id="close-secret-btn" class="px-4 py-2 rounded-full bg-white/12 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium text-white inline-flex items-center gap-1.5 cursor-pointer">
+          <span>←</span>
+          <span>Back</span>
+        </button>
+        <span class="text-[11px] uppercase tracking-widest text-rose-200/80">For Juli Only 💗</span>
+      </div>
+
+      <!-- Heading -->
+      <div class="text-center mb-5">
+        <h2 class="font-script text-5xl sm:text-6xl gold-shimmer leading-tight">Suniye, Juli…</h2>
+        <p class="text-xs text-rose-200/75 mt-1">Kahi bhi screen par tap karein — butterflies &amp; flowers khilenge 🦋🌸</p>
+      </div>
+
+      <!-- Audio Player Card -->
+      <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-4 sm:p-5 mb-6 shadow-2xl">
+        <div class="flex items-center gap-3.5">
+          <button id="voice-play-btn" class="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-rose-400 to-amber-300 text-rose-950 font-bold text-lg flex items-center justify-center shadow-lg cursor-pointer transition-transform active:scale-95" aria-label="Play or pause voice">
+            ⏸
+          </button>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div id="eq-bars" class="flex items-end gap-0.5 h-4 eq-playing">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </div>
+                <span class="text-xs sm:text-sm font-medium text-white truncate">Dil Se Voice Wish</span>
+              </div>
+              <span id="voice-time" class="text-[11px] text-rose-200/80 tabular-nums shrink-0">0:00 / 1:25</span>
+            </div>
+
+            <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+              <div id="voice-progress" class="h-full bg-gradient-to-r from-rose-300 via-amber-200 to-pink-300 rounded-full transition-all duration-150" style="width:0%"></div>
+            </div>
+          </div>
+
+          <button id="voice-replay-btn" class="px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/22 text-[11px] font-medium text-rose-100 cursor-pointer shrink-0">
+            Replay
+          </button>
+        </div>
+      </div>
+
+      <!-- Synced Suspense Line-by-Line Script Stage -->
+      <div id="script-container" class="flex-1 rounded-3xl bg-black/25 backdrop-blur-sm border border-white/12 px-5 py-7 sm:px-8 sm:py-9 space-y-5 font-hindi text-center">
+        <p id="script-wait-msg" class="text-sm text-rose-200/75 italic">
+          Aawaaz shuru ho rahi hai… har line ek-ek karke yahin likhkar aayegi ✨
+        </p>
+      </div>
+
+      <!-- Footer subtle note -->
+      <div id="secret-footer" class="text-center mt-6 pb-4">
+        <p class="text-xs text-rose-200/60">Made with endless love for Juli • 31 December 2026</p>
+      </div>
+    </div>
+  </section>
 
   <!-- FULLSCREEN LIGHTBOX MODAL -->
   <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Poster preview">
@@ -411,29 +526,43 @@
     <button id="lb-next" class="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center cursor-pointer" aria-label="Next">›</button>
   </div>
 
-  <!-- TOAST -->
+  <audio id="bg-song" src="music/birthday_song.mp3" preload="auto"></audio>
+
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-rose-950/90 text-white text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg"></div>
 
   <script>
     const posters = [
-      {
-        src: "images/poster1.png",
-        caption: "Lavender Floral Grace — Happy Birthday Juli"
-      },
-      {
-        src: "images/poster2.png",
-        caption: "Golden Zari Elegance — Happy Birthday Juli"
-      },
-      {
-        src: "images/poster3.png",
-        caption: "Sunshine Smile — Happy Birthday Juli"
-      }
+      { src: "images/poster1.png", caption: "Lavender Floral Grace — Happy Birthday Juli" },
+      { src: "images/poster2.png", caption: "Golden Zari Elegance — Happy Birthday Juli" },
+      { src: "images/poster3.png", caption: "Sunshine Smile — Happy Birthday Juli" }
+    ];
+
+    // Synced Hindi script lines matching the 85s birthday_song.mp3 (2.5s intro + 77.5s voice + outro)
+    const scriptLines = [
+      { t: 2.3,  text: "दिल से जन्मदिन की ढेर सारी शुभकामनाएँ, जूली।" },
+      { t: 6.8,  text: "इंशाअल्लाह, आज का यह दिन आपके लिए बेहद ख़ास और यादगार गुज़रे।" },
+      { t: 12.8, text: "मैं उस रब का तहे-दिल से शुक्रगुज़ार हूँ कि उसने आपको उस दिन दुनिया में भेजा, जहाँ एक साल का अंत होता है और नए साल की शुरुआत।" },
+      { t: 22.8, text: "एक बात कहनी थी—" },
+      { t: 25.0, text: "मोहब्बत क्या है, क्यों है, जैसी भी हो,", italic: true },
+      { t: 28.8, text: "डराती हो, हँसाती हो, या फिर रुलाती हो।", italic: true },
+      { t: 32.8, text: "उस रब का किस तरह शुक्र अदा किया जाए,", italic: true },
+      { t: 36.6, text: "उसने आपको पैदा किया… और मेरे लिए छोड़ दिया। 😝😜😄", italic: true },
+      { t: 42.8, text: "हमसे कभी कुछ मत छुपाना—हम हमेशा आपको समझने और हर हाल में आपका साथ निभाने की कोशिश करेंगे।" },
+      { t: 50.8, text: "मेरी दुआ है कि अल्लाह आपको हमेशा खुश रखे और हर बला व मुसीबत से दूर रखे;" },
+      { t: 56.8, text: "और अगर कोई मुसीबत आए भी, तो अल्लाह उसे मुझे दे दे। बस हमेशा ऐसे ही मुस्कुराती रहना।" },
+      { t: 63.2, text: "एक रोमांटिक-सी शायरी ख़ास आपके लिए—" },
+      { t: 66.2, text: "मुस्कुराती हो, यूँ ही मुस्कुराती रहना,", italic: true },
+      { t: 69.2, text: "दो-चार चुम्मे 😚😗 यूँ ही देती रहना।", italic: true },
+      { t: 72.0, text: "फ़्लर्टिंग 😜😛 तो आपसे हम करते ही रहेंगे,", italic: true },
+      { t: 74.8, text: "फिर भी वहाँ 🤭 हमसे मिलती ही रहना।", italic: true },
+      { t: 77.2, text: "समझदार के लिए इशारा ही काफी है। 😉" },
+      { t: 79.4, text: "जन्मदिन की ढेर सारी शुभकामनाएँ, मेरा दिल… मेरी डार्लिंग! ❤️", highlight: true }
     ];
 
     // Ambient petals & butterflies
     const ambientLayer = document.getElementById('ambient-layer');
     const petalColors = ['#f8b8c8', '#fde1a8', '#c8e9ec', '#e5c8f0', '#fbd2da'];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 15; i++) {
       const p = document.createElement('div');
       p.className = 'petal';
       const size = 10 + Math.random() * 10;
@@ -442,7 +571,7 @@
       p.style.height = (size * 1.35) + 'px';
       p.style.borderRadius = '60% 40% 60% 40%';
       p.style.background = petalColors[i % petalColors.length];
-      p.style.opacity = '0.6';
+      p.style.opacity = '0.58';
       p.style.animationDuration = (11 + Math.random() * 12) + 's';
       p.style.animationDelay = (-Math.random() * 18) + 's';
       ambientLayer.appendChild(p);
@@ -468,7 +597,67 @@
     createButterfly(58, -9, '#7dbfe3');
     createButterfly(78, -14, '#c09ee0');
 
-    // Toast helper
+    // Rich Tap / Click Burst: Flying Butterflies + Blooming Flowers + Birthday Magic!
+    const flowerIcons = ['🌸', '🌺', '🌹', '🌷', '🌼', '💐', '🌻'];
+    const bdayIcons = ['🎂', '🎈', '🎉', '✨', '💖', '👑', '🎊'];
+    function spawnTapBurst(x, y) {
+      // 5 flying butterflies per tap
+      for (let i = 0; i < 5; i++) {
+        const el = document.createElement('span');
+        el.className = 'tap-butterfly';
+        el.textContent = '🦋';
+        const angle = (Math.PI * 2 * i) / 5 + (Math.random() * 0.6 - 0.3);
+        const dist = 60 + Math.random() * 95;
+        const dur = 1.65 + Math.random() * 0.65;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.fontSize = (20 + Math.random() * 16) + 'px';
+        el.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        el.style.setProperty('--dy', Math.round(Math.sin(angle) * dist * 0.7 - 30) + 'px');
+        el.style.setProperty('--dur', dur.toFixed(2) + 's');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 80);
+      }
+      // 5 blooming spinning flowers per tap
+      for (let i = 0; i < 5; i++) {
+        const el = document.createElement('span');
+        el.className = 'tap-flower';
+        el.textContent = flowerIcons[Math.floor(Math.random() * flowerIcons.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 48 + Math.random() * 88;
+        const dur = 1.45 + Math.random() * 0.55;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.fontSize = (18 + Math.random() * 13) + 'px';
+        el.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        el.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 22) + 'px');
+        el.style.setProperty('--dur', dur.toFixed(2) + 's');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 80);
+      }
+      // 3 birthday floating icons per tap
+      for (let i = 0; i < 3; i++) {
+        const el = document.createElement('span');
+        el.className = 'tap-bday';
+        el.textContent = bdayIcons[Math.floor(Math.random() * bdayIcons.length)];
+        const dist = (Math.random() - 0.5) * 140;
+        const dur = 1.7 + Math.random() * 0.5;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.fontSize = (18 + Math.random() * 13) + 'px';
+        el.style.setProperty('--dx', Math.round(dist) + 'px');
+        el.style.setProperty('--dy', Math.round(-45 - Math.random() * 55) + 'px');
+        el.style.setProperty('--rot', Math.round(Math.random() * 34 - 17) + 'deg');
+        el.style.setProperty('--dur', dur.toFixed(2) + 's');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 80);
+      }
+    }
+    document.addEventListener('pointerdown', (e) => {
+      spawnTapBurst(e.clientX, e.clientY);
+    });
+
+    // Toast
     let toastTimer = null;
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -478,19 +667,43 @@
       toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
-    // Countdown timer to 31 December 2026, 00:00:00 IST
+    // Confetti
+    function fireConfetti() {
+      if (typeof confetti !== 'function') return;
+      confetti({ particleCount: 95, spread: 78, origin: { y: 0.6 }, colors: ['#f497b6', '#f7c873', '#7cc7ce', '#c9a6e8'] });
+      setTimeout(() => {
+        confetti({ particleCount: 55, angle: 60, spread: 60, origin: { x: 0 }, colors: ['#f497b6', '#f7c873', '#7cc7ce'] });
+        confetti({ particleCount: 55, angle: 120, spread: 60, origin: { x: 1 }, colors: ['#f497b6', '#f7c873', '#c9a6e8'] });
+      }, 260);
+    }
+
+    // Strict Midnight Countdown Lock (31 December 2026, 00:00:00 IST)
     const targetTime = new Date('2026-12-31T00:00:00+05:30').getTime();
     let unlocked = false;
     let manualBack = false;
+    const isSecretPreview = new URLSearchParams(window.location.search).get('preview') === '1';
 
-    function fireConfetti() {
-      if (typeof confetti !== 'function') return;
-      confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors: ['#f497b6', '#f7c873', '#7cc7ce', '#c9a6e8'] });
-      setTimeout(() => {
-        confetti({ particleCount: 55, angle: 60, spread: 58, origin: { x: 0 }, colors: ['#f497b6', '#f7c873', '#7cc7ce'] });
-        confetti({ particleCount: 55, angle: 120, spread: 58, origin: { x: 1 }, colors: ['#f497b6', '#f7c873', '#c9a6e8'] });
-      }, 280);
+    if (isSecretPreview) {
+      document.getElementById('unlock-btn').classList.remove('hidden');
+      document.getElementById('back-lock-btn').classList.remove('hidden');
+      document.getElementById('locked-pill').classList.add('hidden');
     }
+
+    // Secret owner preview: tap the "Locked until 31 Dec, 12:00 AM" pill 10 times quickly!
+    let secretTaps = 0;
+    let secretTapTimer = null;
+    document.getElementById('locked-pill').addEventListener('click', () => {
+      secretTaps += 1;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTaps = 0; }, 2500);
+      if (secretTaps >= 10) {
+        secretTaps = 0;
+        document.getElementById('back-lock-btn').classList.remove('hidden');
+        manualBack = false;
+        openBirthdayScreen();
+        showToast('Owner Preview Unlocked! 🔓');
+      }
+    });
 
     function openBirthdayScreen() {
       unlocked = true;
@@ -502,24 +715,16 @@
     }
 
     function updateCountdown() {
-      const now = Date.now();
-      const diff = targetTime - now;
+      const diff = targetTime - Date.now();
       if (diff <= 0) {
-        document.getElementById('cd-days').textContent = '00';
-        document.getElementById('cd-hours').textContent = '00';
-        document.getElementById('cd-mins').textContent = '00';
-        document.getElementById('cd-secs').textContent = '00';
+        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
         if (!unlocked && !manualBack) openBirthdayScreen();
         return;
       }
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -528,7 +733,6 @@
       manualBack = false;
       openBirthdayScreen();
     });
-
     document.getElementById('back-lock-btn').addEventListener('click', () => {
       manualBack = true;
       unlocked = false;
@@ -537,18 +741,20 @@
       document.getElementById('lock-screen').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-
     document.getElementById('confetti-btn').addEventListener('click', () => {
       fireConfetti();
       showToast('Happy Birthday Juli! 🎉✨');
     });
 
-    // Animated Poster Reel
+    // Animated Poster Reel & Hosted Video Detection
     let currentSlide = 0;
     let reelInterval = null;
     let reelPlaying = true;
     const slides = Array.from(document.querySelectorAll('.reel-slide'));
     const dots = Array.from(document.querySelectorAll('.reel-dot'));
+    const reelStage = document.getElementById('reel-stage');
+    const customVideoWrap = document.getElementById('custom-video-wrap');
+    const customVideoPlayer = document.getElementById('custom-video-player');
 
     function setSlide(idx) {
       currentSlide = (idx + slides.length) % slides.length;
@@ -559,55 +765,20 @@
         d.style.transform = i === currentSlide ? 'scale(1.25)' : 'scale(1)';
       });
     }
-
     function startReel() {
       stopReel();
       if (!reelPlaying) return;
       reelInterval = setInterval(() => setSlide(currentSlide + 1), 4200);
     }
-
     function stopReel() {
-      if (reelInterval) {
-        clearInterval(reelInterval);
-        reelInterval = null;
-      }
+      if (reelInterval) { clearInterval(reelInterval); reelInterval = null; }
     }
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        setSlide(Number(dot.dataset.index));
-        startReel();
-      });
-    });
-
+    dots.forEach(dot => dot.addEventListener('click', () => { setSlide(Number(dot.dataset.index)); startReel(); }));
     document.getElementById('reel-play-btn').addEventListener('click', (e) => {
       reelPlaying = !reelPlaying;
       e.currentTarget.textContent = reelPlaying ? 'Pause Reel' : 'Play Reel';
-      if (reelPlaying) startReel();
-      else stopReel();
+      if (reelPlaying) startReel(); else stopReel();
     });
-
-    // Custom MP4 Upload preview
-    const videoInput = document.getElementById('video-upload-input');
-    const customVideoWrap = document.getElementById('custom-video-wrap');
-    const customVideoPlayer = document.getElementById('custom-video-player');
-    const reelStage = document.getElementById('reel-stage');
-    let lastVideoUrl = null;
-
-    videoInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (lastVideoUrl) URL.revokeObjectURL(lastVideoUrl);
-      lastVideoUrl = URL.createObjectURL(file);
-      customVideoPlayer.src = lastVideoUrl;
-      document.getElementById('custom-video-name').textContent = file.name;
-      reelStage.classList.add('hidden');
-      customVideoWrap.classList.remove('hidden');
-      stopReel();
-      customVideoPlayer.play().catch(() => {});
-      showToast('Aapka MP4 video load ho gaya!');
-    });
-
     document.getElementById('switch-back-reel').addEventListener('click', () => {
       customVideoPlayer.pause();
       customVideoWrap.classList.add('hidden');
@@ -615,22 +786,30 @@
       startReel();
     });
 
+    (function tryLoadHostedVideo() {
+      const testVid = document.createElement('video');
+      testVid.preload = 'metadata';
+      testVid.src = 'videos/birthday_video.mp4';
+      testVid.onloadedmetadata = function () {
+        customVideoPlayer.src = 'videos/birthday_video.mp4';
+        reelStage.classList.add('hidden');
+        customVideoWrap.classList.remove('hidden');
+        stopReel();
+      };
+    })();
+
     // Gallery Lightbox
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lb-img');
     const lbCaption = document.getElementById('lb-caption');
     let lbIndex = 0;
-
     function openLightbox(idx) {
       lbIndex = (idx + posters.length) % posters.length;
       lbImg.src = posters[lbIndex].src;
       lbCaption.textContent = posters[lbIndex].caption;
       lightbox.classList.remove('hidden');
     }
-
-    document.querySelectorAll('[data-gallery-idx]').forEach(card => {
-      card.addEventListener('click', () => openLightbox(Number(card.dataset.galleryIdx)));
-    });
+    document.querySelectorAll('[data-gallery-idx]').forEach(c => c.addEventListener('click', () => openLightbox(Number(c.dataset.galleryIdx))));
     document.getElementById('lb-close').addEventListener('click', () => lightbox.classList.add('hidden'));
     document.getElementById('lb-prev').addEventListener('click', () => openLightbox(lbIndex - 1));
     document.getElementById('lb-next').addEventListener('click', () => openLightbox(lbIndex + 1));
@@ -642,93 +821,201 @@
       if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
     });
 
-    // Floating heart counter
-    let heartCount = 1;
-    try {
-      const saved = Number(localStorage.getItem('juli_hearts'));
-      if (saved > 0) heartCount = saved;
-    } catch (_) {}
-    document.getElementById('heart-count').textContent = String(heartCount);
+    // === SECRET PASSCODE ("7033") + SYNCED VOICE & SCRIPT PAGE ===
+    const SECRET_PIN = '7033';
+    let enteredPin = '';
+    const pinDots = Array.from(document.querySelectorAll('#pin-display .pin-dot'));
+    const pinError = document.getElementById('pin-error');
+    const pinCard = document.getElementById('secret-vault-card');
 
-    document.getElementById('send-heart-btn').addEventListener('click', (e) => {
-      heartCount += 1;
-      document.getElementById('heart-count').textContent = String(heartCount);
-      try { localStorage.setItem('juli_hearts', String(heartCount)); } catch (_) {}
-      const rect = e.currentTarget.getBoundingClientRect();
-      for (let i = 0; i < 4; i++) {
-        const h = document.createElement('div');
-        h.className = 'heart-burst text-xl';
-        h.textContent = i % 2 === 0 ? '❤️' : '💖';
-        h.style.left = (rect.left + rect.width / 2 + (Math.random() * 50 - 25)) + 'px';
-        h.style.top = (rect.top + 4) + 'px';
-        document.body.appendChild(h);
-        setTimeout(() => h.remove(), 1650);
+    function renderPinDots() {
+      pinDots.forEach((d, i) => d.classList.toggle('filled', i < enteredPin.length));
+    }
+
+    function checkPin() {
+      if (enteredPin.length < 4) return;
+      if (enteredPin === SECRET_PIN) {
+        pinError.textContent = '';
+        enteredPin = '';
+        renderPinDots();
+        openSecretPage();
+      } else {
+        pinError.textContent = 'Galat passcode, Juli! Phir se try kijiye 💗';
+        pinCard.classList.remove('shake');
+        void pinCard.offsetWidth;
+        pinCard.classList.add('shake');
+        setTimeout(() => {
+          enteredPin = '';
+          renderPinDots();
+        }, 420);
       }
+    }
+
+    document.querySelectorAll('.num-key').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        const action = btn.dataset.action;
+        if (action === 'clear') {
+          enteredPin = '';
+          pinError.textContent = '';
+        } else if (action === 'back') {
+          enteredPin = enteredPin.slice(0, -1);
+          pinError.textContent = '';
+        } else if (key !== undefined && enteredPin.length < 4) {
+          enteredPin += key;
+          pinError.textContent = '';
+        }
+        renderPinDots();
+        checkPin();
+      });
     });
 
-    // Soft synthesized Happy Birthday chime music (Web Audio API)
-    let audioCtx = null;
-    let musicLoop = null;
-    let musicPlaying = false;
-    const notes = [
-      [261.63, 0.35], [261.63, 0.2], [293.66, 0.55], [261.63, 0.55], [349.23, 0.55], [329.63, 0.95],
-      [261.63, 0.35], [261.63, 0.2], [293.66, 0.55], [261.63, 0.55], [392.00, 0.55], [349.23, 0.95],
-      [261.63, 0.35], [261.63, 0.2], [523.25, 0.55], [440.00, 0.55], [349.23, 0.55], [329.63, 0.55], [293.66, 0.85],
-      [466.16, 0.35], [466.16, 0.2], [440.00, 0.55], [349.23, 0.55], [392.00, 0.55], [349.23, 1.1]
-    ];
+    // Secret Page Voice Player & Suspense Line-by-Line Reveal
+    const secretPage = document.getElementById('secret-page');
+    const bgSong = document.getElementById('bg-song');
+    const voicePlayBtn = document.getElementById('voice-play-btn');
+    const voiceReplayBtn = document.getElementById('voice-replay-btn');
+    const voiceProgress = document.getElementById('voice-progress');
+    const voiceTime = document.getElementById('voice-time');
+    const eqBars = document.getElementById('eq-bars');
+    const scriptContainer = document.getElementById('script-container');
 
-    function playMelodyOnce() {
-      if (!audioCtx || !musicPlaying) return;
-      let t = audioCtx.currentTime + 0.05;
-      notes.forEach(([freq, dur]) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.exponentialRampToValueAtTime(0.11, t + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + dur + 0.05);
-        t += dur + 0.06;
+    let revealedCount = 0;
+    let fallbackTimer = null;
+    let fallbackElapsed = 0;
+    let fallbackRunning = false;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function resetScript() {
+      revealedCount = 0;
+      scriptContainer.innerHTML = '<p id="script-wait-msg" class="text-sm text-rose-200/75 italic">Aawaaz shuru ho rahi hai… har line ek-ek karke yahin likhkar aayegi ✨</p>';
+    }
+
+    function syncScriptToTime(t, duration) {
+      const total = duration && isFinite(duration) ? duration : 85;
+      voiceTime.textContent = fmtTime(t) + ' / ' + fmtTime(total);
+      voiceProgress.style.width = Math.min(100, (t / total) * 100) + '%';
+
+      // Reveal lines one by one as currentTime crosses each line timestamp
+      while (revealedCount < scriptLines.length && t >= scriptLines[revealedCount].t) {
+        const waitMsg = document.getElementById('script-wait-msg');
+        if (waitMsg) waitMsg.remove();
+
+        const prevCurrent = scriptContainer.querySelector('.script-line.current');
+        if (prevCurrent) {
+          prevCurrent.classList.remove('current');
+          prevCurrent.classList.add('past');
+        }
+
+        const item = scriptLines[revealedCount];
+        const p = document.createElement('p');
+        p.className = 'script-line current ' + (
+          item.highlight
+            ? 'text-xl sm:text-2xl font-semibold text-amber-200 pt-2'
+            : item.italic
+              ? 'text-lg sm:text-xl italic text-rose-100'
+              : 'text-base sm:text-lg leading-relaxed text-rose-50'
+        );
+        const words = item.text.split(' ');
+        words.forEach((word, wi) => {
+          const span = document.createElement('span');
+          span.className = 'w';
+          span.style.animationDelay = (wi * 0.085).toFixed(3) + 's';
+          span.textContent = word;
+          p.appendChild(span);
+        });
+        scriptContainer.appendChild(p);
+        p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        revealedCount += 1;
+      }
+    }
+
+    function setPlayingUI(playing) {
+      voicePlayBtn.textContent = playing ? '⏸' : '▶';
+      eqBars.classList.toggle('eq-playing', playing);
+    }
+
+    function startFallbackClock() {
+      stopFallbackClock();
+      fallbackRunning = true;
+      setPlayingUI(true);
+      fallbackTimer = setInterval(() => {
+        if (!fallbackRunning) return;
+        fallbackElapsed += 0.25;
+        syncScriptToTime(fallbackElapsed, 85);
+        if (fallbackElapsed >= 85) {
+          stopFallbackClock();
+          setPlayingUI(false);
+        }
+      }, 250);
+    }
+
+    function stopFallbackClock() {
+      fallbackRunning = false;
+      if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; }
+    }
+
+    function openSecretPage() {
+      customVideoPlayer.pause();
+      secretPage.classList.remove('hidden');
+      secretPage.scrollTop = 0;
+      resetScript();
+      fireConfetti();
+      setTimeout(() => fireConfetti(), 500);
+
+      // Start voice immediately on unlock (user tapped PIN "3", so autoplay is allowed!)
+      bgSong.currentTime = 0;
+      fallbackElapsed = 0;
+      bgSong.play().then(() => {
+        stopFallbackClock();
+        setPlayingUI(true);
+      }).catch(() => {
+        // Fallback if birthday_song.mp3 isn't uploaded yet
+        startFallbackClock();
       });
     }
 
-    document.getElementById('music-toggle-btn').addEventListener('click', () => {
-      musicPlaying = !musicPlaying;
-      const icon = document.getElementById('music-icon');
-      const label = document.getElementById('music-label');
-      if (musicPlaying) {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        playMelodyOnce();
-        musicLoop = setInterval(playMelodyOnce, 15200);
-        icon.textContent = '⏸️';
-        label.textContent = 'Pause Music';
+    bgSong.addEventListener('timeupdate', () => {
+      syncScriptToTime(bgSong.currentTime, bgSong.duration || 85);
+    });
+    bgSong.addEventListener('ended', () => {
+      setPlayingUI(false);
+      fireConfetti();
+    });
+    bgSong.addEventListener('play', () => setPlayingUI(true));
+    bgSong.addEventListener('pause', () => setPlayingUI(false));
+
+    voicePlayBtn.addEventListener('click', () => {
+      if (bgSong.readyState >= 2) {
+        if (bgSong.paused) bgSong.play().catch(() => {});
+        else bgSong.pause();
       } else {
-        clearInterval(musicLoop);
-        musicLoop = null;
-        icon.textContent = '🎵';
-        label.textContent = 'Play Music';
+        if (fallbackRunning) { stopFallbackClock(); setPlayingUI(false); }
+        else startFallbackClock();
       }
     });
 
-    // Auto-detect hosted MP4 at videos/birthday_video.mp4 on GitHub Pages
-    (function tryLoadHostedVideo() {
-      const testVid = document.createElement('video');
-      testVid.preload = 'metadata';
-      testVid.src = 'videos/birthday_video.mp4';
-      testVid.onloadedmetadata = function () {
-        customVideoPlayer.src = 'videos/birthday_video.mp4';
-        document.getElementById('custom-video-name').textContent = 'Juli Birthday Video';
-        reelStage.classList.add('hidden');
-        customVideoWrap.classList.remove('hidden');
-        stopReel();
-      };
-    })();
+    voiceReplayBtn.addEventListener('click', () => {
+      resetScript();
+      fallbackElapsed = 0;
+      bgSong.currentTime = 0;
+      bgSong.play().then(() => {
+        stopFallbackClock();
+        setPlayingUI(true);
+      }).catch(() => {
+        startFallbackClock();
+      });
+    });
 
+    document.getElementById('close-secret-btn').addEventListener('click', () => {
+      bgSong.pause();
+      stopFallbackClock();
+      secretPage.classList.add('hidden');
+    });
   </script>
 </body>
 </html>
