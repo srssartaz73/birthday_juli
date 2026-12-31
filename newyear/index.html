@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy New Year 2027, Juli ✨ — 5-Step Gift Surprise</title>
+  <title>Happy New Year 2027, Meri Jaan ✨</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -16,17 +16,18 @@
       padding: 0;
       min-height: 100vh;
       font-family: 'Inter', 'Noto Serif Devanagari', sans-serif;
-      color: #fff6fa;
+      color: #fff7fa;
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 165, 198, 0.28) 0%, transparent 42%),
-        radial-gradient(circle at 82% 16%, rgba(246, 202, 118, 0.25) 0%, transparent 40%),
-        radial-gradient(circle at 50% 88%, rgba(168, 92, 146, 0.32) 0%, transparent 48%),
-        linear-gradient(160deg, #120b1f 0%, #24112e 45%, #160c26 100%);
+        radial-gradient(circle at 15% 10%, rgba(255, 148, 194, 0.30) 0%, transparent 40%),
+        radial-gradient(circle at 86% 18%, rgba(248, 208, 120, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(162, 86, 152, 0.34) 0%, transparent 50%),
+        linear-gradient(155deg, #0f081a 0%, #241030 48%, #150923 100%);
       overflow-x: hidden;
     }
 
     .font-script { font-family: 'Great Vibes', cursive; }
-    .font-serif-title { font-family: 'Playfair Display', 'Noto Serif Devanagari', serif; }
+    .font-serif-lux { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; }
+    .font-hindi { font-family: 'Noto Serif Devanagari', 'Inter', serif; }
 
     #star-canvas {
       position: fixed;
@@ -37,29 +38,29 @@
       z-index: 0;
     }
 
-    .glass {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 219, 156, 0.26);
-      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 175, 205, 0.08);
+    .glass-lux {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 210, 228, 0.06));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 224, 162, 0.32);
+      box-shadow: 0 28px 70px -22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
-    .gold-text {
-      background: linear-gradient(120deg, #ffe2a3 10%, #ffffff 48%, #f8a8c4 82%, #ffe2a3 100%);
+    .gold-shimmer {
+      background: linear-gradient(115deg, #ffe3a3 8%, #ffffff 42%, #ffabc9 74%, #ffe3a3 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmer 4.6s linear infinite;
+      animation: shimmer 4.4s linear infinite;
     }
     @keyframes shimmer { to { background-position: 220% center; } }
 
     .btn-gold {
-      background: linear-gradient(135deg, #f8d284 0%, #e88ca9 55%, #d6688f 100%);
-      color: #2b0f1f;
+      background: linear-gradient(135deg, #fbe09c 0%, #ef93b4 55%, #d65f8c 100%);
+      color: #2b0d1f;
       font-weight: 700;
-      box-shadow: 0 12px 30px -10px rgba(244, 151, 182, 0.65);
+      box-shadow: 0 12px 30px -10px rgba(244, 140, 180, 0.72);
       transition: transform 0.18s ease, filter 0.18s ease;
     }
     .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
@@ -67,27 +68,79 @@
 
     .btn-glass {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 219, 156, 0.35);
+      border: 1px solid rgba(255, 222, 160, 0.38);
       color: #fff6fa;
       transition: background 0.18s ease, transform 0.18s ease;
     }
     .btn-glass:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
 
-    .step-card {
-      animation: stepIn 0.55s cubic-bezier(.22,.61,.36,1) both;
-    }
-    @keyframes stepIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    .step-card { animation: cardIn 0.6s cubic-bezier(.22,.61,.36,1) both; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.14); }
-      45% { transform: scale(0.98); }
-      65% { transform: scale(1.1); }
+    @keyframes glowReveal {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
-    .heart-pulse { animation: heartBeat 1.5s ease-in-out infinite; }
+    .shayari-box {
+      animation: glowReveal 0.6s cubic-bezier(.22,.61,.36,1) both;
+      background: linear-gradient(145deg, rgba(255, 198, 220, 0.16), rgba(252, 218, 146, 0.12));
+      border: 1px solid rgba(255, 220, 160, 0.42);
+      box-shadow: 0 0 28px rgba(255, 175, 210, 0.18);
+    }
+
+    .choice-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 222, 160, 0.24);
+      transition: all 0.22s ease;
+    }
+    .choice-card:hover {
+      background: rgba(255, 196, 220, 0.2);
+      border-color: rgba(255, 222, 160, 0.65);
+      transform: translateY(-2px);
+    }
+    .choice-card.selected {
+      background: linear-gradient(135deg, rgba(251, 224, 156, 0.28), rgba(239, 147, 180, 0.28));
+      border-color: #ffe3a3;
+      box-shadow: 0 0 22px rgba(251, 224, 156, 0.28);
+    }
+
+    .lux-input {
+      background: rgba(15, 8, 26, 0.52);
+      border: 1.5px solid rgba(255, 222, 160, 0.35);
+      color: #fff8fb;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lux-input::placeholder { color: rgba(255, 225, 238, 0.5); }
+    .lux-input:focus {
+      border-color: #ffe3a3;
+      box-shadow: 0 0 0 3px rgba(255, 220, 150, 0.2);
+    }
+
+    .step-dot {
+      width: 30px; height: 30px; border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      border: 1.5px solid rgba(255, 222, 160, 0.35);
+      color: rgba(255, 240, 245, 0.65);
+      background: rgba(255, 255, 255, 0.06);
+      transition: all 0.3s ease;
+    }
+    .step-dot.active {
+      background: linear-gradient(135deg, #fbe09c, #ef93b4);
+      color: #2b0d1f;
+      border-color: #fff4d4;
+      transform: scale(1.16);
+      box-shadow: 0 0 20px rgba(251, 224, 156, 0.6);
+    }
+    .step-dot.done {
+      background: rgba(114, 218, 179, 0.25);
+      border-color: #8cebc6;
+      color: #c2ffe5;
+    }
 
     @keyframes giftFloat {
       0%, 100% { transform: translateY(0) rotate(-2deg); }
@@ -95,107 +148,58 @@
     }
     .gift-float { animation: giftFloat 2.8s ease-in-out infinite; }
 
-    .step-dot {
-      width: 30px;
-      height: 30px;
-      border-radius: 9999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1.5px solid rgba(255, 219, 156, 0.35);
-      color: rgba(255, 240, 245, 0.65);
-      background: rgba(255, 255, 255, 0.06);
-      transition: all 0.3s ease;
-    }
-    .step-dot.active {
-      background: linear-gradient(135deg, #f8d284, #e88ca9);
-      color: #2b0f1f;
-      border-color: #fff2cc;
-      transform: scale(1.14);
-      box-shadow: 0 0 18px rgba(248, 210, 132, 0.55);
-    }
-    .step-dot.done {
-      background: rgba(114, 218, 179, 0.25);
-      border-color: #8cebc6;
-      color: #b8ffe1;
-    }
-
     @keyframes burstFly {
-      0% { transform: translate(-50%, -50%) scale(0.35) rotate(0deg); opacity: 1; }
+      0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
       55% { opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)); opacity: 0; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot)); opacity: 0; }
     }
     .tap-fx {
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      animation: burstFly 1.45s cubic-bezier(.16,.84,.44,1) forwards;
+      animation: burstFly 1.5s cubic-bezier(.16,.84,.44,1) forwards;
     }
 
-    .choice-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 219, 156, 0.25);
-      transition: all 0.2s ease;
+    .wa-btn {
+      background: linear-gradient(135deg, #2bd46d, #17a34a);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 10px 26px -10px rgba(34, 197, 94, 0.6);
+      transition: transform 0.18s ease, filter 0.18s ease;
     }
-    .choice-card:hover {
-      background: rgba(255, 196, 218, 0.2);
-      border-color: rgba(255, 219, 156, 0.65);
-      transform: translateY(-2px);
-    }
-    .choice-card.selected {
-      background: linear-gradient(135deg, rgba(248, 210, 132, 0.26), rgba(232, 140, 169, 0.28));
-      border-color: #ffe2a3;
-      box-shadow: 0 0 20px rgba(248, 210, 132, 0.28);
-    }
-
-    #scratch-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 310px;
-      height: 150px;
-      margin: 0 auto;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1.5px solid rgba(255, 219, 156, 0.45);
-      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.5);
-      user-select: none;
-      touch-action: none;
-    }
-    #scratch-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-    }
+    .wa-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
   </style>
 </head>
 <body class="antialiased selection:bg-pink-300 selection:text-rose-950">
 
   <canvas id="star-canvas" aria-hidden="true"></canvas>
-  <button id="sfx-toggle" class="fixed top-4 right-4 z-30 btn-glass px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
-    <span id="sfx-icon">🔊</span>
-    <span id="sfx-label">Sound On</span>
-  </button>
 
+  <!-- Hidden audio for 2027music.mp3 -->
+  <audio id="ny-song" src="music/2027music.mp3" loop preload="auto"></audio>
 
-  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-8">
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-8 pb-20">
     <!-- Top Header -->
-    <div class="text-center mb-5 max-w-md">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-200/35 text-[11px] tracking-widest uppercase text-amber-100 mb-3">
+    <div class="text-center mb-4 max-w-md">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-200/35 text-[11px] tracking-widest uppercase text-amber-100 mb-2.5">
         <span>🎆</span>
         <span>Happy New Year 2027</span>
       </div>
-      <h1 class="font-script text-5xl sm:text-6xl gold-text leading-tight">Naya Saal, Juli Ke Naam</h1>
-      <p class="text-xs sm:text-sm text-rose-100/75 mt-1">
+      <h1 class="font-script text-5xl sm:text-6xl gold-shimmer leading-tight">Naya Saal, Meri Jaan Ke Naam</h1>
+      <p class="text-xs sm:text-sm text-rose-100/80 mt-1">
         Aapka special New Year gift unlock karne ke liye bas <strong class="text-amber-200">5 pyare charan</strong> poore kijiye ✨
       </p>
+
+      <!-- Clean Music / Sound Toggle (no overlap!) -->
+      <div class="mt-3">
+        <button id="music-toggle-btn" class="btn-glass px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
+          <span id="music-icon">🎵</span>
+          <span id="music-label">Play Music</span>
+        </button>
+      </div>
     </div>
 
     <!-- 5-Step Progress Dots -->
-    <div class="flex items-center gap-2 sm:gap-3 mb-6" aria-label="Step progress">
+    <div class="flex items-center gap-2 sm:gap-3 mb-5" aria-label="Step progress">
       <div id="dot-1" class="step-dot active">1</div>
       <div class="w-5 h-0.5 bg-amber-200/25 rounded-full"></div>
       <div id="dot-2" class="step-dot">2</div>
@@ -207,65 +211,62 @@
       <div id="dot-5" class="step-dot">🎁</div>
     </div>
 
-    <!-- Main Interactive Stage -->
-    <div class="glass w-full max-w-md rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+    <!-- Main Card Stage -->
+    <div class="glass-lux w-full max-w-md rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
 
-      <!-- STEP 1: TAP HEART LOVE METER -->
+      <!-- CHARAN 1: PEHLI NAZAR QUESTION -->
       <section id="step-1" class="step-card">
         <p class="text-[11px] uppercase tracking-widest text-amber-200/85 mb-1">Charan 1 / 5</p>
-        <h2 class="font-serif-title text-2xl sm:text-3xl gold-text mb-2">Dil Ki Dhadkan</h2>
-        <p class="text-xs sm:text-sm text-rose-100/80 mb-5">
-          Naye saal ki shuruaat pyar se — neeche diye dil par tap karke meter ko <strong class="text-amber-200">100%</strong> tak bhariye!
+        <h2 class="font-serif-lux text-3xl font-bold gold-shimmer mb-2">Pehli Nazar… ✨</h2>
+        <p class="text-sm sm:text-base text-rose-50/90 leading-relaxed mb-4">
+          “First time aap humko <strong class="text-amber-200">kahan dekhi thi?</strong>” 💗
         </p>
 
-        <button id="heart-tap-btn" class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-rose-400/30 to-amber-200/20 border-2 border-rose-300/60 flex items-center justify-center text-6xl shadow-xl cursor-pointer heart-pulse mb-5 transition-transform active:scale-90" aria-label="Tap heart">
-          ❤️
-        </button>
+        <textarea id="ans-1" rows="3" placeholder="Yahan likhiye, meri jaan… (wo yaadgaar pal)" class="lux-input w-full rounded-2xl p-3.5 text-sm resize-none mb-2"></textarea>
+        <p id="err-1" class="text-xs text-rose-300 min-h-[18px] mb-2"></p>
 
-        <div class="w-full h-3.5 bg-white/15 rounded-full overflow-hidden mb-2 border border-white/15">
-          <div id="love-bar" class="h-full bg-gradient-to-r from-rose-400 via-pink-300 to-amber-300 rounded-full transition-all duration-200" style="width: 0%"></div>
-        </div>
-        <p id="love-pct" class="text-sm font-semibold text-amber-200 mb-4">0% Ready</p>
-
-        <button id="to-step-2" class="hidden btn-gold px-7 py-3 rounded-full text-sm cursor-pointer">
-          Agla Charan →
+        <button id="btn-step-1" class="btn-gold w-full py-3 rounded-full text-sm cursor-pointer">
+          Save &amp; Agla Charan →
         </button>
       </section>
 
-      <!-- STEP 2: 2027 PROMISE CHOICE -->
+      <!-- CHARAN 2: 2027 PROMISE + MOST ROMANTIC SHAYARI -->
       <section id="step-2" class="hidden step-card">
         <p class="text-[11px] uppercase tracking-widest text-amber-200/85 mb-1">Charan 2 / 5</p>
-        <h2 class="font-serif-title text-2xl sm:text-3xl gold-text mb-2">2027 Ka Pyara Vaada</h2>
-        <p class="text-xs sm:text-sm text-rose-100/80 mb-5">
-          Naye saal mein sabse zyada kya chahiye, Juli? Ek option chuniye:
+        <h2 class="font-serif-lux text-3xl font-bold gold-shimmer mb-2">2027 Ka Pyara Vaada</h2>
+        <p class="text-xs sm:text-sm text-rose-100/80 mb-4">
+          Naye saal mein sabse zyada kya chahiye, meri jaan? Ek option chuniye:
         </p>
 
-        <div class="space-y-3 text-left mb-5">
-          <button class="choice-card w-full rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer" data-reply="Aapki muskaan hamari sabse badi khushi hai — 2027 mein aur bhi khilkhilati rahiye! 😊">
+        <div class="space-y-2.5 text-left mb-4">
+          <button class="choice-card w-full rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer" data-idx="0">
             <span class="text-2xl">🌸</span>
             <span class="text-sm font-medium text-rose-50">Hamesha aise hi muskurate rehna</span>
           </button>
-          <button class="choice-card w-full rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer" data-reply="Bilkul! Dher saari masti, meethi baatein aur pyari yaadein aapka intezaar kar rahi hain! 🎉">
+          <button class="choice-card w-full rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer" data-idx="1">
             <span class="text-2xl">🦋</span>
             <span class="text-sm font-medium text-rose-50">Dher saari baatein, masti aur pyari yaadein</span>
           </button>
-          <button class="choice-card w-full rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer" data-reply="Yeh sabse khoobsurat choice hai — har haal mein aapka saath hamesha rahega! ❤️">
+          <button class="choice-card w-full rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer" data-idx="2">
             <span class="text-2xl">💍</span>
             <span class="text-sm font-medium text-rose-50">Har haal mein ek dusre ka saath</span>
           </button>
         </div>
 
-        <p id="choice-reply" class="text-xs sm:text-sm text-amber-200 italic min-h-[20px] mb-4"></p>
-        <button id="to-step-3" class="hidden btn-gold px-7 py-3 rounded-full text-sm cursor-pointer">
+        <div id="shayari-wrap" class="hidden shayari-box rounded-2xl p-4 mb-4">
+          <p id="shayari-text" class="font-hindi text-sm sm:text-base italic leading-relaxed text-amber-100"></p>
+        </div>
+
+        <button id="to-step-3" class="hidden btn-gold w-full py-3 rounded-full text-sm cursor-pointer">
           Agla Charan →
         </button>
       </section>
 
-      <!-- STEP 3: PLAYFUL ROMANTIC MINI-QUIZ -->
+      <!-- CHARAN 3: PLAYFUL QUIZ + EMOTIONAL PROMISE -->
       <section id="step-3" class="hidden step-card">
         <p class="text-[11px] uppercase tracking-widest text-amber-200/85 mb-1">Charan 3 / 5</p>
-        <h2 class="font-serif-title text-2xl sm:text-3xl gold-text mb-2">Ek Chhota Sa Sawaal</h2>
-        <p class="text-sm sm:text-base text-rose-50/90 leading-relaxed mb-6">
+        <h2 class="font-serif-lux text-3xl font-bold gold-shimmer mb-2">Ek Chhota Sa Sawaal</h2>
+        <p class="text-sm sm:text-base text-rose-50/90 leading-relaxed mb-5">
           “2027 mein kya aap humse kabhi kuchh chhupayengi?” 😉
         </p>
 
@@ -278,322 +279,148 @@
           </button>
         </div>
 
-        <p id="quiz-msg" class="text-xs sm:text-sm text-amber-200 italic min-h-[22px] mt-2"></p>
-      </section>
+        <p id="quiz-tease" class="text-xs text-rose-200/85 italic min-h-[18px] mt-1"></p>
 
-      <!-- STEP 4: SCRATCH TO UNWRAP HINT CARD -->
-      <section id="step-4" class="hidden step-card">
-        <p class="text-[11px] uppercase tracking-widest text-amber-200/85 mb-1">Charan 4 / 5</p>
-        <h2 class="font-serif-title text-2xl sm:text-3xl gold-text mb-2">Gift Card Scratch Karein</h2>
-        <p class="text-xs sm:text-sm text-rose-100/80 mb-4">
-          Apni ungli se golden card ko ghis kar andar ka secret message dekhein!
-        </p>
-
-        <div id="scratch-wrap" class="mb-4">
-          <div class="absolute inset-0 bg-gradient-to-br from-rose-950 via-purple-900 to-rose-900 flex flex-col items-center justify-center px-4">
-            <span class="text-3xl mb-1.5">✨📱✨</span>
-            <p class="font-serif-title text-base text-amber-200">Ek Khaas App Gift</p>
-            <p class="text-xs text-rose-100/85 mt-1">Sirf aapke liye banaya gaya — ab bas ek aakhiri step!</p>
-          </div>
-          <canvas id="scratch-canvas"></canvas>
+        <!-- Emotional Promise Card (shown when she taps Nahi, kabhi nahi!) -->
+        <div id="promise-card" class="hidden shayari-box rounded-2xl p-4 mt-3 mb-4 text-left">
+          <p class="text-[11px] uppercase tracking-widest text-amber-200 mb-1.5 text-center">Meri Taraf Se Ek Vaada 🤍</p>
+          <p class="font-hindi text-sm leading-relaxed text-rose-50 text-center">
+            “मेरा वादा है तुमसे, <strong>मेरी जान</strong>—<br/>
+            चाहे वक़्त कैसा भी हो, हालात कितने भी मुश्किल क्यों न हों,<br/>
+            मैं तुम्हारे हर जज़्बात को समझूँगा, हर बात बिना जज किए सुनूँगा,<br/>
+            और हर हाल में तुम्हारा हाथ थामे तुम्हारे साथ खड़ा रहूँगा। ❤️”
+          </p>
         </div>
 
-        <p id="scratch-pct" class="text-xs text-amber-200/85 mb-4">Scratch progress: 0%</p>
-        <button id="to-step-5" class="hidden btn-gold px-7 py-3 rounded-full text-sm cursor-pointer">
-          Final Gift Kholein 🎁
+        <button id="to-step-4" class="hidden btn-gold w-full py-3 rounded-full text-sm cursor-pointer">
+          Agla Charan →
         </button>
       </section>
 
-      <!-- STEP 5: FINAL APP GIFT REVEAL -->
-      <section id="step-5" class="hidden step-card">
-        <p class="text-[11px] uppercase tracking-widest text-emerald-300 mb-1">Charan 5 / 5 • Unlocked! 🎉</p>
-        <div class="text-6xl gift-float my-2">🎁</div>
-        <h2 class="font-script text-5xl gold-text leading-tight mb-2">Happy New Year 2027!</h2>
-        <p class="text-xs sm:text-sm text-rose-50/90 leading-relaxed mb-5">
-          Naya saal mubarak ho, <strong class="text-amber-200">Juli</strong>! Aapne saare 5 charan poore kar liye. Ye chhota sa <strong class="text-amber-200">custom app gift</strong> sirf aapke liye hai — hamesha muskurati rahiyega. ❤️
+      <!-- CHARAN 4: FUNNY CUTE QUESTION + 4 OPTIONS + TEXTAREA -->
+      <section id="step-4" class="hidden step-card">
+        <p class="text-[11px] uppercase tracking-widest text-amber-200/85 mb-1">Charan 4 / 5</p>
+        <h2 class="font-serif-lux text-3xl font-bold gold-shimmer mb-2">Sach-Sach Batai‌ye 😄</h2>
+        <p class="text-sm sm:text-base text-rose-50/90 leading-relaxed mb-4">
+          “Aakhir meri jaan pat kaise gayi humse?” ☺️😄
         </p>
 
-        <a id="gift-download-btn" href="gift/juli_gift.apk" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full text-sm sm:text-base mb-3 cursor-pointer">
+        <div class="grid grid-cols-1 gap-2 text-left mb-3">
+          <button class="funny-opt choice-card rounded-xl p-3 text-xs sm:text-sm text-rose-50 cursor-pointer" data-val="Hamari pyari-pyari baaton aur style se 😎">😎 Hamari pyari-pyari baaton aur style se</button>
+          <button class="funny-opt choice-card rounded-xl p-3 text-xs sm:text-sm text-rose-50 cursor-pointer" data-val="Dil ke sacha aur caring hone se 💗">💗 Dil ke sacha aur caring hone se</button>
+          <button class="funny-opt choice-card rounded-xl p-3 text-xs sm:text-sm text-rose-50 cursor-pointer" data-val="Meri shayari aur masti dekh kar 😜">😜 Meri shayari aur masti dekh kar</button>
+          <button class="funny-opt choice-card rounded-xl p-3 text-xs sm:text-sm text-rose-50 cursor-pointer" data-val="Kismat ne zabardasti mila diya 😂">😂 Kismat ne zabardasti mila diya</button>
+        </div>
+
+        <textarea id="ans-4" rows="2" placeholder="Aur kuchh likhna ho to yahan likhiye, meri jaan…" class="lux-input w-full rounded-2xl p-3 text-xs sm:text-sm resize-none mb-2"></textarea>
+        <p id="err-4" class="text-xs text-rose-300 min-h-[18px] mb-2"></p>
+
+        <button id="to-step-5" class="btn-gold w-full py-3 rounded-full text-sm cursor-pointer">
+          Save &amp; Final Gift Kholein 🎁
+        </button>
+      </section>
+
+      <!-- CHARAN 5: FINAL HEARTFELT GIFT REVEAL -->
+      <section id="step-5" class="hidden step-card">
+        <p class="text-[11px] uppercase tracking-widest text-emerald-300 mb-1">Charan 5 / 5 • Unlocked! 🎉</p>
+        <div class="text-5xl gift-float my-1">🎁</div>
+        <h2 class="font-script text-5xl gold-shimmer leading-tight mb-3">Happy New Year 2027!</h2>
+
+        <div class="shayari-box rounded-2xl p-4 mb-4 text-left">
+          <p class="font-hindi text-xs sm:text-sm leading-relaxed text-rose-50 text-center">
+            नया साल मुबारक हो, <strong class="text-amber-200">मेरी जान</strong>!<br/>
+            मेरी जान के पैदा होने से साल का ख़त्म और नए साल की शुरुआत होती है, तो मुझे अपनी जान पर नाज़ क्यों न हो।<br/><br/>
+            तुम सिर्फ़ मेरी ख़ुशी नहीं, मेरी हर दुआ का सबसे खूबसूरत जवाब हो।<br/>
+            2026 ने मुझे तुमसे जोड़ा, और 2027 तुम्हारे साथ हर ख़्वाब पूरा करने का वादा लाया है।<br/>
+            स्कूल का सारा काम तुम इतनी मेहनत से सँभालती हो — इसलिए तुम्हारी आसानी के लिए ये छोटा-सा <strong class="text-amber-200">Children Convent App</strong> सिर्फ़ तुम्हारे लिए बनाया है,<br/>
+            ताकि चुटकी बजाते ही हर काम तुम्हारी आँखों के सामने हो।<br/>
+            हमेशा ऐसे ही मुस्कुराती रहना, मेरी जान… लव यू हमेशा! ❤️
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-3">
+          <div class="rounded-xl overflow-hidden border border-amber-200/35 shadow-lg bg-slate-900">
+            <img src="images/app1.jpg" alt="Children Convent Head Sir Dashboard" class="w-full h-40 object-cover object-top" />
+          </div>
+          <div class="rounded-xl overflow-hidden border border-amber-200/35 shadow-lg bg-slate-900">
+            <img src="images/app2.jpg" alt="Children Convent Switch View Panel" class="w-full h-40 object-cover object-top" />
+          </div>
+        </div>
+
+        <a id="gift-download-btn" href="gift/juli_gift.apk" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full text-sm sm:text-base mb-2.5 cursor-pointer">
           <span>📲</span>
-          <span>Open / Download Your Gift App</span>
+          <span>Download Children Convent App</span>
+        </a>
+
+        <a id="send-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn inline-flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs sm:text-sm mb-3 cursor-pointer">
+          <span>💌</span>
+          <span>Meri Jaan Ke Jawab Mujhe Bhejein</span>
         </a>
 
         <div class="flex items-center justify-center gap-2">
           <button id="final-fireworks-btn" class="btn-glass px-4 py-2 rounded-full text-xs cursor-pointer">🎆 Fireworks</button>
-          <button id="restart-btn" class="btn-glass px-4 py-2 rounded-full text-xs cursor-pointer">↺ Replay Steps</button>
+          <button id="restart-btn" class="btn-glass px-4 py-2 rounded-full text-xs cursor-pointer">↺ Replay</button>
         </div>
 
         <p class="text-[11px] text-rose-200/60 mt-4">
-          Made with endless love for Juli • New Year 2027
+          Made with endless love for Meri Jaan • New Year 2027
         </p>
       </section>
     </div>
 
-    <p class="text-[11px] text-rose-100/50 mt-5 text-center">
+    <p class="text-[11px] text-rose-100/55 mt-4 text-center">
       Kahi bhi screen par tap karein aur magic dekhein 🦋🌸✨
     </p>
   </main>
 
   <script>
     // =========================================================================
-    // APNE GIFT APP KA LINK YAHAN DAALEIN (Google Drive / GitHub Release / APK)
-    // Example: const GIFT_APP_URL = "https://github.com/srssartaz73/birthday_juli/releases/latest/download/app.apk";
+    // CONFIG: Apna WhatsApp number (91 ke saath) & Gift App URL yahan set karein
     // =========================================================================
+    const OWNER_WHATSAPP = "917367824946"; // Change if needed
     const GIFT_APP_URL = "gift/juli_gift.apk";
     document.getElementById('gift-download-btn').href = GIFT_APP_URL;
 
-    // Starfield canvas background
+    // 3 Most Romantic Shayari for Charan 2
+    const promiseShayaris = [
+      "तेरी एक मुस्कान पर दुनिया की हर ख़ुशी निसार कर दूँ,\nनए साल में तुझ पर हर लम्हा अपना प्यार शुमार कर दूँ। 🌸❤️",
+      "तेरी बातों में जो सुकून है, वो किसी गीत में नहीं,\n2027 की हर शाम बस तेरे नाम की मीठी याद बन जाए। 🦋✨",
+      "हाथ थामा है तो हर मौसम में निभाएँगे साथ तेरा,\nराहें चाहे कैसी भी हों, कभी छूटने न दूँगा हाथ तेरा। 💍🤍"
+    ];
+
+    // Starfield + Live Fireworks Canvas
     const starCanvas = document.getElementById('star-canvas');
     const sCtx = starCanvas.getContext('2d');
-    let stars = [];
+    let stars = [], fwParticles = [];
+    const fwColors = ['#ffe3a3', '#ff9ec4', '#bfa6ff', '#8cebc6', '#ffffff'];
+
     function resizeStars() {
       starCanvas.width = window.innerWidth;
       starCanvas.height = window.innerHeight;
-      stars = Array.from({ length: 75 }, () => ({
+      stars = Array.from({ length: 85 }, () => ({
         x: Math.random() * starCanvas.width,
         y: Math.random() * starCanvas.height,
-        r: Math.random() * 1.8 + 0.4,
+        r: Math.random() * 1.9 + 0.4,
         a: Math.random(),
-        d: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+        d: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1)
       }));
     }
     resizeStars();
     window.addEventListener('resize', resizeStars);
-    function drawStars() {
-      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
-      for (const st of stars) {
-        st.a += st.d;
-        if (st.a <= 0.1 || st.a >= 1) st.d *= -1;
-        sCtx.beginPath();
-        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        sCtx.fillStyle = `rgba(255, 232, 185, ${st.a.toFixed(2)})`;
-        sCtx.fill();
-      }
-      requestAnimationFrame(drawStars);
-    }
-    drawStars();
 
-    // Confetti & fireworks helper
-    function fireBurst() {
-      if (typeof confetti !== 'function') return;
-      confetti({ particleCount: 85, spread: 80, origin: { y: 0.6 }, colors: ['#f8d284', '#f497b6', '#ffffff', '#a78bfa', '#7ee8c9'] });
-      setTimeout(() => {
-        confetti({ particleCount: 55, angle: 60, spread: 62, origin: { x: 0 }, colors: ['#f8d284', '#f497b6', '#ffffff'] });
-        confetti({ particleCount: 55, angle: 120, spread: 62, origin: { x: 1 }, colors: ['#f8d284', '#f497b6', '#7ee8c9'] });
-      }, 280);
-    }
-
-    // Tap-anywhere butterflies + flowers + sparkles
-    const fxIcons = ['🦋', '🌸', '✨', '💖', '🌹', '🎆', '🦋'];
-    document.addEventListener('pointerdown', (e) => {
-      for (let i = 0; i < 6; i++) {
-        const el = document.createElement('span');
-        el.className = 'tap-fx';
-        el.textContent = fxIcons[Math.floor(Math.random() * fxIcons.length)];
-        const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.5 - 0.25);
-        const dist = 48 + Math.random() * 68;
-        el.style.left = e.clientX + 'px';
-        el.style.top = e.clientY + 'px';
-        el.style.fontSize = (18 + Math.random() * 14) + 'px';
-        el.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
-        el.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 42) + 'px');
-        el.style.setProperty('--rot', Math.round(Math.random() * 90 - 45) + 'deg');
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1500);
-      }
-    });
-
-    // Step navigation helper
-    function goToStep(num) {
-      for (let i = 1; i <= 5; i++) {
-        document.getElementById('step-' + i).classList.toggle('hidden', i !== num);
-        const dot = document.getElementById('dot-' + i);
-        dot.classList.remove('active', 'done');
-        if (i < num) dot.classList.add('done');
-        else if (i === num) dot.classList.add('active');
-      }
-      if (num === 4) initScratchCard();
-      if (num === 5) {
-        fireBurst();
-        setTimeout(fireBurst, 650);
-      }
-    }
-
-    // === STEP 1: Heart Love Meter ===
-    let love = 0;
-    const loveBar = document.getElementById('love-bar');
-    const lovePct = document.getElementById('love-pct');
-    const toStep2 = document.getElementById('to-step-2');
-    document.getElementById('heart-tap-btn').addEventListener('click', () => {
-      love = Math.min(100, love + 20);
-      loveBar.style.width = love + '%';
-      lovePct.textContent = love >= 100 ? '100% — Dil bhar gaya! 💖' : love + '% Ready';
-      if (love >= 100 && toStep2.classList.contains('hidden')) {
-        toStep2.classList.remove('hidden');
-        fireBurst();
-      }
-    });
-    toStep2.addEventListener('click', () => goToStep(2));
-
-    // === STEP 2: Promise Choice ===
-    const choiceCards = Array.from(document.querySelectorAll('.choice-card'));
-    const choiceReply = document.getElementById('choice-reply');
-    const toStep3 = document.getElementById('to-step-3');
-    choiceCards.forEach(card => {
-      card.addEventListener('click', () => {
-        choiceCards.forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        choiceReply.textContent = card.dataset.reply;
-        toStep3.classList.remove('hidden');
-      });
-    });
-    toStep3.addEventListener('click', () => goToStep(3));
-
-    // === STEP 3: Playful Quiz ===
-    const quizNoBtn = document.getElementById('quiz-no-btn');
-    const quizMsg = document.getElementById('quiz-msg');
-    const teaseLines = [
-      'Arre nahi! Ye button pakadna mana hai 😜',
-      'Soch lijiye Juli, "Nahi" wala zyada pyara hai! 💗',
-      'Bhaag gaya! Upar wala button dabaiye 😄'
-    ];
-    let teaseIdx = 0;
-    function dodgeNo() {
-      const rx = (Math.random() - 0.5) * 140;
-      const ry = (Math.random() - 0.5) * 48;
-      quizNoBtn.style.transform = `translate(${Math.round(rx)}px, ${Math.round(ry)}px)`;
-      quizMsg.textContent = teaseLines[teaseIdx % teaseLines.length];
-      teaseIdx += 1;
-    }
-    quizNoBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); dodgeNo(); });
-    quizNoBtn.addEventListener('mouseenter', dodgeNo);
-    document.getElementById('quiz-yes-btn').addEventListener('click', () => {
-      quizMsg.textContent = 'Shukriya meri jaan! Ab aakhiri se ek pehle charan par chalte hain ✨';
-      fireBurst();
-      setTimeout(() => goToStep(4), 950);
-    });
-
-    // === STEP 4: Interactive Scratch Card ===
-    let scratchInitDone = false;
-    let scratching = false;
-    let revealed = false;
-    const scCanvas = document.getElementById('scratch-canvas');
-    const scCtx = scCanvas.getContext('2d');
-    const scPct = document.getElementById('scratch-pct');
-    const toStep5 = document.getElementById('to-step-5');
-
-    function initScratchCard() {
-      const rect = document.getElementById('scratch-wrap').getBoundingClientRect();
-      scCanvas.width = rect.width || 300;
-      scCanvas.height = rect.height || 150;
-      const grad = scCtx.createLinearGradient(0, 0, scCanvas.width, scCanvas.height);
-      grad.addColorStop(0, '#f5d07a');
-      grad.addColorStop(0.5, '#d9a441');
-      grad.addColorStop(1, '#f3c6a5');
-      scCtx.globalCompositeOperation = 'source-over';
-      scCtx.fillStyle = grad;
-      scCtx.fillRect(0, 0, scCanvas.width, scCanvas.height);
-      scCtx.fillStyle = '#3a1a27';
-      scCtx.font = 'bold 16px Inter, sans-serif';
-      scCtx.textAlign = 'center';
-      scCtx.fillText('✨ Scratch Here, Juli ✨', scCanvas.width / 2, scCanvas.height / 2 + 5);
-      revealed = false;
-      scPct.textContent = 'Scratch progress: 0%';
-      toStep5.classList.add('hidden');
-      scratchInitDone = true;
-    }
-
-    function scratchAt(clientX, clientY) {
-      if (!scratchInitDone) return;
-      const rect = scCanvas.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * scCanvas.width;
-      const y = ((clientY - rect.top) / rect.height) * scCanvas.height;
-      scCtx.globalCompositeOperation = 'destination-out';
-      scCtx.beginPath();
-      scCtx.arc(x, y, 24, 0, Math.PI * 2);
-      scCtx.fill();
-
-      const imgData = scCtx.getImageData(0, 0, scCanvas.width, scCanvas.height).data;
-      let cleared = 0;
-      const total = imgData.length / 4;
-      for (let i = 3; i < imgData.length; i += 4) {
-        if (imgData[i] < 128) cleared += 1;
-      }
-      const pct = Math.min(100, Math.round((cleared / total) * 100));
-      scPct.textContent = `Scratch progress: ${pct}%`;
-      if (pct >= 38 && !revealed) {
-        revealed = true;
-        scCtx.clearRect(0, 0, scCanvas.width, scCanvas.height);
-        scPct.textContent = 'Secret revealed! 🎉';
-        toStep5.classList.remove('hidden');
-        fireBurst();
-      }
-    }
-
-    scCanvas.addEventListener('pointerdown', (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
-    scCanvas.addEventListener('pointermove', (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
-    window.addEventListener('pointerup', () => { scratching = false; });
-    toStep5.addEventListener('click', () => goToStep(5));
-
-    // === STEP 5: Final Controls ===
-    document.getElementById('final-fireworks-btn').addEventListener('click', fireBurst);
-    document.getElementById('restart-btn').addEventListener('click', () => {
-      love = 0;
-      loveBar.style.width = '0%';
-      lovePct.textContent = '0% Ready';
-      toStep2.classList.add('hidden');
-      choiceCards.forEach(c => c.classList.remove('selected'));
-      choiceReply.textContent = '';
-      toStep3.classList.add('hidden');
-      quizNoBtn.style.transform = '';
-      quizMsg.textContent = '';
-      goToStep(1);
-    });
-
-    // === POWERFUL REAL CANVAS FIREWORKS + SOFT SPARKLE SOUND EFFECTS ===
-    let sfxEnabled = true;
-    let sfxCtx = null;
-    function playChime(freq = 660, dur = 0.25) {
-      if (!sfxEnabled) return;
-      try {
-        if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
-        const osc = sfxCtx.createOscillator();
-        const gain = sfxCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.18, sfxCtx.currentTime + dur);
-        gain.gain.setValueAtTime(0.001, sfxCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.08, sfxCtx.currentTime + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + dur);
-        osc.connect(gain); gain.connect(sfxCtx.destination);
-        osc.start(); osc.stop(sfxCtx.currentTime + dur + 0.03);
-      } catch (_) {}
-    }
-    document.getElementById('sfx-toggle').addEventListener('click', (e) => {
-      e.stopPropagation();
-      sfxEnabled = !sfxEnabled;
-      document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
-      document.getElementById('sfx-label').textContent = sfxEnabled ? 'Sound On' : 'Muted';
-    });
-
-    // Live ambient fireworks sparks on the starfield canvas
-    let fwParticles = [];
-    const fwColors = ['#ffe2a3', '#ff9ec2', '#b9a6ff', '#8cebc6', '#ffffff'];
     function launchFirework(x, y) {
       const col = fwColors[Math.floor(Math.random() * fwColors.length)];
       for (let i = 0; i < 28; i++) {
         const a = (Math.PI * 2 * i) / 28 + (Math.random() * 0.2 - 0.1);
-        const sp = 1.4 + Math.random() * 2.8;
-        fwParticles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, alpha: 1, col, r: 1.5 + Math.random() * 1.6 });
+        const sp = 1.4 + Math.random() * 2.9;
+        fwParticles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, alpha: 1, col, r: 1.5 + Math.random() * 1.7 });
       }
     }
     setInterval(() => {
-      launchFirework(Math.random() * starCanvas.width, Math.random() * starCanvas.height * 0.52 + 40);
-    }, 2800);
+      launchFirework(Math.random() * starCanvas.width, Math.random() * starCanvas.height * 0.5 + 36);
+    }, 2600);
 
-    const origDrawStars = drawStars;
-    drawStars = function() {
+    function animateSky() {
       sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
       for (const st of stars) {
         st.a += st.d;
@@ -613,22 +440,192 @@
         sCtx.fill();
       }
       sCtx.globalAlpha = 1;
-      requestAnimationFrame(drawStars);
-    };
+      requestAnimationFrame(animateSky);
+    }
+    animateSky();
 
-    const origFireBurst = fireBurst;
-    fireBurst = function() {
-      playChime(587, 0.28);
-      setTimeout(() => playChime(880, 0.35), 110);
-      launchFirework(starCanvas.width * 0.3, starCanvas.height * 0.28);
-      launchFirework(starCanvas.width * 0.7, starCanvas.height * 0.28);
-      origFireBurst();
-    };
+    function fireBurst() {
+      launchFirework(starCanvas.width * 0.25, starCanvas.height * 0.26);
+      launchFirework(starCanvas.width * 0.75, starCanvas.height * 0.26);
+      if (typeof confetti !== 'function') return;
+      confetti({ particleCount: 85, spread: 80, origin: { y: 0.6 }, colors: ['#fbe09c', '#ef93b4', '#ffffff', '#b9a6ff', '#8cebc6'] });
+      setTimeout(() => {
+        confetti({ particleCount: 55, angle: 60, spread: 62, origin: { x: 0 }, colors: ['#fbe09c', '#ef93b4', '#ffffff'] });
+        confetti({ particleCount: 55, angle: 120, spread: 62, origin: { x: 1 }, colors: ['#fbe09c', '#ef93b4', '#8cebc6'] });
+      }, 260);
+    }
+
+    // Tap anywhere butterflies + flowers + sparkles
+    const fxIcons = ['🦋', '🌸', '✨', '💖', '🌹', '🎆', '🦋'];
     document.addEventListener('pointerdown', (e) => {
-      if (e.target.id !== 'sfx-toggle') playChime(520 + Math.random() * 260, 0.16);
+      if (e.target.closest('textarea, button, a')) return;
       launchFirework(e.clientX, e.clientY);
-    }, { passive: true });
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('span');
+        el.className = 'tap-fx';
+        el.textContent = fxIcons[Math.floor(Math.random() * fxIcons.length)];
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.5 - 0.25);
+        const dist = 48 + Math.random() * 68;
+        el.style.left = e.clientX + 'px';
+        el.style.top = e.clientY + 'px';
+        el.style.fontSize = (18 + Math.random() * 14) + 'px';
+        el.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        el.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 42) + 'px');
+        el.style.setProperty('--rot', Math.round(Math.random() * 90 - 45) + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1550);
+      }
+    });
 
+    // Background Music (music/2027music.mp3)
+    const nySong = document.getElementById('ny-song');
+    const musicBtn = document.getElementById('music-toggle-btn');
+    const musicIcon = document.getElementById('music-icon');
+    const musicLabel = document.getElementById('music-label');
+    let musicPlaying = false;
+
+    function updateMusicUI() {
+      musicIcon.textContent = musicPlaying ? '⏸' : '🎵';
+      musicLabel.textContent = musicPlaying ? 'Pause Music' : 'Play Music';
+    }
+    function tryPlayMusic() {
+      if (musicPlaying) return;
+      nySong.volume = 0.78;
+      nySong.play().then(() => { musicPlaying = true; updateMusicUI(); }).catch(() => {});
+    }
+    musicBtn.addEventListener('click', () => {
+      if (musicPlaying) { nySong.pause(); musicPlaying = false; updateMusicUI(); }
+      else { tryPlayMusic(); }
+    });
+    document.addEventListener('pointerdown', tryPlayMusic, { once: true, passive: true });
+
+    // Saved Answers State
+    const answers = { q1: '', promise: '', q4Choice: '', q4Text: '' };
+    try {
+      const saved = JSON.parse(localStorage.getItem('meri_jaan_2027') || '{}');
+      Object.assign(answers, saved);
+      if (answers.q1) document.getElementById('ans-1').value = answers.q1;
+      if (answers.q4Text) document.getElementById('ans-4').value = answers.q4Text;
+    } catch (_) {}
+    function persistAnswers() {
+      try { localStorage.setItem('meri_jaan_2027', JSON.stringify(answers)); } catch (_) {}
+      const msg =
+        `🎆 New Year 2027 — Meri Jaan Ke Jawab 💗\n\n` +
+        `1️⃣ Pehli baar kahan dekha tha:\n${answers.q1 || '-'}\n\n` +
+        `2️⃣ 2027 Ka Vaada:\n${answers.promise || '-'}\n\n` +
+        `4️⃣ Aakhir pat kaise gayi:\n${answers.q4Choice || '-'}` +
+        (answers.q4Text ? `\nExtra: ${answers.q4Text}` : '');
+      document.getElementById('send-wa-btn').href = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }
+
+    // Navigation
+    function goToStep(num) {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById('step-' + i).classList.toggle('hidden', i !== num);
+        const dot = document.getElementById('dot-' + i);
+        dot.classList.remove('active', 'done');
+        if (i < num) dot.classList.add('done');
+        else if (i === num) dot.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (num === 5) {
+        persistAnswers();
+        fireBurst();
+        setTimeout(fireBurst, 650);
+      }
+    }
+
+    // CHARAN 1
+    document.getElementById('btn-step-1').addEventListener('click', () => {
+      const val = document.getElementById('ans-1').value.trim();
+      if (!val) {
+        document.getElementById('err-1').textContent = 'Pehle apna jawab likhiye, meri jaan! 💗';
+        return;
+      }
+      document.getElementById('err-1').textContent = '';
+      answers.q1 = val;
+      persistAnswers();
+      fireBurst();
+      goToStep(2);
+    });
+
+    // CHARAN 2
+    const choiceCards = Array.from(document.querySelectorAll('#step-2 .choice-card'));
+    const shayariWrap = document.getElementById('shayari-wrap');
+    const shayariText = document.getElementById('shayari-text');
+    const toStep3 = document.getElementById('to-step-3');
+    choiceCards.forEach(card => {
+      card.addEventListener('click', () => {
+        choiceCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        const idx = Number(card.dataset.idx);
+        answers.promise = card.textContent.trim();
+        persistAnswers();
+        shayariWrap.classList.remove('hidden');
+        shayariWrap.style.animation = 'none';
+        void shayariWrap.offsetWidth;
+        shayariWrap.style.animation = '';
+        shayariText.innerHTML = promiseShayaris[idx].replace(/\n/g, '<br/>');
+        toStep3.classList.remove('hidden');
+        fireBurst();
+      });
+    });
+    toStep3.addEventListener('click', () => goToStep(3));
+
+    // CHARAN 3
+    const quizNoBtn = document.getElementById('quiz-no-btn');
+    const quizTease = document.getElementById('quiz-tease');
+    const promiseCard = document.getElementById('promise-card');
+    const toStep4 = document.getElementById('to-step-4');
+    const teaseLines = [
+      'Arre nahi! Ye button pakadna mana hai 😜',
+      'Soch lijiye meri jaan, "Nahi" wala zyada pyara hai! 💗',
+      'Bhaag gaya! Upar wala button dabaiye 😄'
+    ];
+    let teaseIdx = 0;
+    function dodgeNo() {
+      const rx = (Math.random() - 0.5) * 140;
+      const ry = (Math.random() - 0.5) * 44;
+      quizNoBtn.style.transform = `translate(${Math.round(rx)}px, ${Math.round(ry)}px)`;
+      quizTease.textContent = teaseLines[teaseIdx % teaseLines.length];
+      teaseIdx += 1;
+    }
+    quizNoBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); dodgeNo(); });
+    quizNoBtn.addEventListener('mouseenter', dodgeNo);
+    document.getElementById('quiz-yes-btn').addEventListener('click', () => {
+      quizNoBtn.classList.add('hidden');
+      quizTease.textContent = '';
+      promiseCard.classList.remove('hidden');
+      toStep4.classList.remove('hidden');
+      fireBurst();
+    });
+    toStep4.addEventListener('click', () => goToStep(4));
+
+    // CHARAN 4
+    const funnyOpts = Array.from(document.querySelectorAll('.funny-opt'));
+    funnyOpts.forEach(opt => {
+      opt.addEventListener('click', () => {
+        funnyOpts.forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        answers.q4Choice = opt.dataset.val;
+        document.getElementById('err-4').textContent = '';
+      });
+    });
+    document.getElementById('to-step-5').addEventListener('click', () => {
+      const extra = document.getElementById('ans-4').value.trim();
+      if (!answers.q4Choice && !extra) {
+        document.getElementById('err-4').textContent = 'Ek option chuniye ya kuchh pyara sa likhiye! 😄';
+        return;
+      }
+      document.getElementById('err-4').textContent = '';
+      answers.q4Text = extra;
+      persistAnswers();
+      goToStep(5);
+    });
+
+    // CHARAN 5 controls
+    document.getElementById('final-fireworks-btn').addEventListener('click', fireBurst);
+    document.getElementById('restart-btn').addEventListener('click', () => goToStep(1));
   </script>
 </body>
 </html>
