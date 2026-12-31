@@ -168,6 +168,75 @@
       transition: transform 0.18s ease, filter 0.18s ease;
     }
     .wa-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  
+    /* === PREMIUM MESSAGE CARDS v4 === */
+    .shayari-box {
+      position: relative;
+      animation: glowReveal 0.65s cubic-bezier(.22,.61,.36,1) both;
+      background: linear-gradient(155deg, rgba(255, 190, 218, 0.16) 0%, rgba(45, 18, 48, 0.62) 55%, rgba(252, 212, 132, 0.13) 100%);
+      border: 1px solid rgba(255, 218, 152, 0.48);
+      border-top: 2px solid rgba(255, 224, 150, 0.78);
+      box-shadow: 0 12px 34px rgba(10, 2, 18, 0.45), inset 0 1px 0 rgba(255,255,255,0.18), 0 0 26px rgba(255, 150, 198, 0.18);
+      padding: 1.25rem 1.15rem !important;
+      margin-bottom: 1.25rem !important;
+    }
+    .msg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 220, 145, 0.14);
+      border: 1px solid rgba(255, 220, 145, 0.45);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fde6a4;
+      font-weight: 600;
+    }
+    .msg-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px auto;
+      color: rgba(255, 215, 150, 0.75);
+      font-size: 11px;
+    }
+    .msg-divider::before, .msg-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 72px;
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 150, 0.55), transparent);
+    }
+    .lux-quote-ribbon {
+      background: linear-gradient(135deg, rgba(255, 215, 125, 0.16), rgba(255, 140, 185, 0.14));
+      border-left: 3px solid #f7d07a;
+      border-right: 3px solid #f7d07a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      box-shadow: inset 0 0 18px rgba(255, 210, 140, 0.08);
+    }
+    .gift-note-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px dashed rgba(255, 216, 145, 0.5);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-top: 12px;
+    }
+    .lux-hindi-body {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 14.5px;
+      line-height: 1.95;
+      color: #fff5f8;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
+    }
+    @media (min-width: 640px) {
+      .lux-hindi-body { font-size: 15.5px; }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-pink-300 selection:text-rose-950">
@@ -254,7 +323,7 @@
         </div>
 
         <div id="shayari-wrap" class="hidden shayari-box rounded-2xl p-4 mb-4">
-          <p id="shayari-text" class="font-hindi text-sm sm:text-base italic leading-relaxed text-amber-100"></p>
+          <p id="shayari-text" class="lux-hindi-body italic text-center text-amber-100"></p>
         </div>
 
         <button id="to-step-3" class="hidden btn-gold w-full py-3 rounded-full text-sm cursor-pointer">
@@ -282,15 +351,21 @@
         <p id="quiz-tease" class="text-xs text-rose-200/85 italic min-h-[18px] mt-1"></p>
 
         <!-- Emotional Promise Card (shown when she taps Nahi, kabhi nahi!) -->
-        <div id="promise-card" class="hidden shayari-box rounded-2xl p-4 mt-3 mb-4 text-left">
-          <p class="text-[11px] uppercase tracking-widest text-amber-200 mb-1.5 text-center">Meri Taraf Se Ek Vaada 🤍</p>
-          <p class="font-hindi text-sm leading-relaxed text-rose-50 text-center">
-            “मेरा वादा है तुमसे, <strong>मेरी जान</strong>—<br/>
+        <div id="promise-card" class="hidden shayari-box rounded-2xl mt-5 mb-6 text-center">
+          <div class="mb-2.5"><span class="msg-pill">✦ Meri Taraf Se Ek Vaada 🤍</span></div>
+          <p class="lux-hindi-body">
+            “मेरा वादा है तुमसे, <strong class="text-amber-200">मेरी जान</strong>—<br/>
             चाहे वक़्त कैसा भी हो, हालात कितने भी मुश्किल क्यों न हों,<br/>
             मैं तुम्हारे हर जज़्बात को समझूँगा, हर बात बिना जज किए सुनूँगा,<br/>
-            और हर हाल में तुम्हारा हाथ थामे तुम्हारे साथ खड़ा रहूँगा। ❤️”
+            और हर हाल में तुम्हारा हाथ थामे तुम्हारे साथ खड़ा रहूँगा।”
+          </p>
+          <div class="msg-divider">❤</div>
+          <p class="font-hindi text-xs sm:text-sm text-rose-200/90 italic">
+            तुम्हारी मुस्कान और सुकून, हमेशा मेरी पहली प्राथमिकता रहेगा।
           </p>
         </div>
+
+        
 
         <button id="to-step-4" class="hidden btn-gold w-full py-3 rounded-full text-sm cursor-pointer">
           Agla Charan →
@@ -324,19 +399,44 @@
       <section id="step-5" class="hidden step-card">
         <p class="text-[11px] uppercase tracking-widest text-emerald-300 mb-1">Charan 5 / 5 • Unlocked! 🎉</p>
         <div class="text-5xl gift-float my-1">🎁</div>
-        <h2 class="font-script text-5xl gold-shimmer leading-tight mb-3">Happy New Year 2027!</h2>
+        <h2 class="font-script text-5xl gold-shimmer leading-tight mt-2 mb-5">Happy New Year 2027!</h2>
 
-        <div class="shayari-box rounded-2xl p-4 mb-4 text-left">
-          <p class="font-hindi text-xs sm:text-sm leading-relaxed text-rose-50 text-center">
-            नया साल मुबारक हो, <strong class="text-amber-200">मेरी जान</strong>!<br/>
-            मेरी जान के पैदा होने से साल का ख़त्म और नए साल की शुरुआत होती है, तो मुझे अपनी जान पर नाज़ क्यों न हो।<br/><br/>
-            तुम सिर्फ़ मेरी ख़ुशी नहीं, मेरी हर दुआ का सबसे खूबसूरत जवाब हो।<br/>
-            2026 ने मुझे तुमसे जोड़ा, और 2027 तुम्हारे साथ हर ख़्वाब पूरा करने का वादा लाया है।<br/>
-            स्कूल का सारा काम तुम इतनी मेहनत से सँभालती हो — इसलिए तुम्हारी आसानी के लिए ये छोटा-सा <strong class="text-amber-200">Children Convent App</strong> सिर्फ़ तुम्हारे लिए बनाया है,<br/>
-            ताकि चुटकी बजाते ही हर काम तुम्हारी आँखों के सामने हो।<br/>
-            हमेशा ऐसे ही मुस्कुराती रहना, मेरी जान… लव यू हमेशा! ❤️
+        <div class="shayari-box rounded-2xl mb-5 text-center">
+          <div class="mb-2.5"><span class="msg-pill">💌 Dil Ki Baat • Sirf Tumhare Liye</span></div>
+          <p class="font-hindi text-base sm:text-lg font-semibold text-amber-100 leading-snug mb-1">
+            नया साल मुबारक हो, <span class="gold-shimmer font-bold">मेरी जान!</span>
+          </p>
+
+          <div class="lux-quote-ribbon">
+            <p class="font-hindi text-sm sm:text-[15px] font-medium leading-relaxed text-amber-100">
+              “मेरी जान के पैदा होने से साल का ख़त्म और नए साल की शुरुआत होती है,<br/>
+              तो मुझे अपनी जान पर नाज़ क्यों न हो।”
+            </p>
+          </div>
+
+          <p class="lux-hindi-body">
+            तुम सिर्फ़ मेरी ख़ुशी नहीं,<br/>
+            मेरी हर दुआ का सबसे खूबसूरत जवाब हो।<br/>
+            2026 ने मुझे तुमसे जोड़ा,<br/>
+            और 2027 तुम्हारे साथ हर ख़्वाब पूरा करने का वादा लाया है।
+          </p>
+
+          <div class="gift-note-chip">
+            <p class="font-hindi text-xs sm:text-sm leading-relaxed text-rose-50">
+              स्कूल का सारा काम तुम इतनी मेहनत से सँभालती हो — इसलिए तुम्हारी आसानी के लिए ये छोटा-सा
+              <strong class="text-amber-200">Children Convent App</strong> सिर्फ़ तुम्हारे लिए बनाया है,
+              ताकि चुटकी बजाते ही हर काम तुम्हारी आँखों के सामने हो। ✨
+            </p>
+          </div>
+
+          <div class="msg-divider">❤</div>
+          <p class="font-hindi text-sm sm:text-[15px] text-rose-100 font-medium">
+            हमेशा ऐसे ही मुस्कुराती रहना, मेरी जान…<br/>
+            <span class="text-amber-200 font-semibold">लव यू हमेशा! ❤️</span>
           </p>
         </div>
+
+        
 
         <div class="grid grid-cols-2 gap-2.5 mb-3">
           <div class="rounded-xl overflow-hidden border border-amber-200/35 shadow-lg bg-slate-900">
